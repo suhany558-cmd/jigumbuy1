@@ -22,11 +22,14 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Server card** | <https://jigumbuy.com/.well-known/mcp/server-card.json> |
 | **Manifest** | <https://jigumbuy.com/.well-known/mcp.json> (tool `inputSchema` included) |
 | **Machine index** | <https://jigumbuy.com/llms.txt> · <https://jigumbuy.com/.well-known/agent.json> |
-| **Official MCP Registry** | `com.jigumbuy/price` |
+| **Official MCP Registry** | `com.jigumbuy/price` · manifest in this repo: [`server.json`](server.json) |
+| **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools) |
 | **Glama connector** | <https://glama.ai/mcp/connectors/com.jigumbuy/price> |
 | **mcptry** | <https://mcptry.com/servers/com.jigumbuy/price> · **mcp.tc** <https://mcp.tc/i/jigumbuy> |
 
-## Tools (8)
+## Tools (12)
+
+Eight core tools plus four UCP alias tools. Every tool is read-only (`readOnlyHint: true`).
 
 | Tool | What it answers | Main arguments |
 |---|---|---|
@@ -39,6 +42,17 @@ This repository is the **public integration guide** for the site's remote MCP se
 | `price_compare_card` | "Show that comparison as a table" — renders a 2–5 product comparison as an in-chat card (MCP App UI); clients that cannot render the card receive the same comparison as text | `product_ids` or `queries` |
 | `check_buy_timing` | "Should I buy now or wait?" — compares today's price with the 90-day observed low and median and returns a `buy` / `wait` / `hold` verdict with the numbers behind it and a citation URL | `product_id` or `query`, `days` (default 90) |
 
+### UCP alias tools (4)
+
+Bindings of the same data for the UCP 2026-08-25 catalog/ask profile (<https://jigumbuy.com/.well-known/ucp>). If you are not a UCP client, use the eight core tools above.
+
+| Tool | What it answers | Main arguments |
+|---|---|---|
+| `search_catalog` | UCP `dev.ucp.shopping.catalog.search` — search registered Korean PC/IT products by name, model or category; same data as `search_products` | `catalog.query`, `catalog.filters.categories`, `catalog.pagination` (`limit` 1–20, `page` 1–99) |
+| `lookup_catalog` | UCP `dev.ucp.shopping.catalog.lookup` — look up up to 10 product IDs, slugs or `/p/{slug}` URLs with the confirmed price and seller count; unknown ids are listed in `messages` | `catalog.ids` (max 10) |
+| `get_product` | Single-product variant of the UCP lookup — one product with confirmed price, seller count, observation date and product URL (`product: null` + `not_found` when absent) | `catalog.id` (product ID, slug or `/p/{slug}` URL) |
+| `ask_business` | UCP `dev.ucp.common.ask` — ask a natural-language question about registered products and confirmed prices; returns `answer.plain` and `links` (same data as `/ask` NLWeb) | `ask.query`, `ask.ids` |
+
 Every tool returns both a short `text` rendering for the model and a `structuredContent` object you can parse.
 
 ## Connect
@@ -48,6 +62,8 @@ Every tool returns both a short `text` rendering for the model and a `structured
 ```bash
 claude mcp add --transport http jigumbuy https://jigumbuy.com/mcp
 ```
+
+This repository ships a project-scoped [`.mcp.json`](.mcp.json), so running Claude Code inside a checkout connects the server without extra setup.
 
 **Cursor / VS Code / any client that reads `mcp.json`**
 
@@ -127,7 +143,9 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 지금사는 한국 PC 부품·IT 기기의 가격을 판매처에서 확인해 날짜와 함께 보여주는 사이트이고, 3D 쇼룸에서 조립 모습을 미리 볼 수 있습니다. 이 저장소는 그 사이트의 원격 MCP 서버(`https://jigumbuy.com/mcp`) 연결 안내 문서입니다. 서버는 지금사가 운영하며 소스는 비공개입니다.
 
 - 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25`, 서버 `jigumbuy-price` v1.4.0
-- 도구 8개: `search_products`(검색) · `compare_products`(2~5개 비교) · `get_price_history`(90일 이력) · `what_changed_since`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `price_compare_card`(대화 안 비교 카드) · `check_buy_timing`(지금 살까? 구매 타이밍 판정)
+- 도구 12개 = 핵심 8개 + UCP 별칭 4개
+  - 핵심 8개: `search_products`(검색) · `compare_products`(2~5개 비교) · `get_price_history`(90일 이력) · `what_changed_since`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `price_compare_card`(대화 안 비교 카드) · `check_buy_timing`(지금 살까? 구매 타이밍 판정)
+  - UCP 별칭 4개(같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product` · `ask_business`
 - 모든 가격은 **관측 날짜가 붙은 확인가**이고, 관측이 없는 날은 비워 둡니다(보간 없음). 확인하지 못한 호환성 항목은 `not_checked`로 따로 표시합니다.
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
 - 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price>

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.jigumbuy/price",
+  "title": "지금사 (jigumbuy.com) Price",
+  "description": "Korean PC & IT prices: 90-day history, buy-timing verdict, 3D build check, compare card.",
+  "version": "1.4.0",
+  "websiteUrl": "https://jigumbuy.com",
+  "repository": {
+    "url": "https://github.com/suhany558-cmd/jigumbuy1",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://jigumbuy.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"],
+      "theme": "dark"
+    },
+    {
+      "src": "https://jigumbuy.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"],
+      "theme": "dark"
+    },
+    {
+      "src": "https://jigumbuy.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://jigumbuy.com/mcp"
+    }
+  ]
+}

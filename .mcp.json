@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jigumbuy": {
+      "type": "http",
+      "url": "https://jigumbuy.com/mcp"
+    }
+  }
+}
