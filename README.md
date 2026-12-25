@@ -83,19 +83,34 @@ Copy-paste prompts:
 - "DAVEN D7 Mesh 케이스에 RTX 5070 들어가는지 check_compatibility로 확인해 줘."
 - "아이패드 A16 지금 사도 될까? 90일 최저·중위랑 비교해서 판단해 줘."
 
-## More free Korean pages on jigumbuy.com (checked 2026-12-26 KST)
+## “지금 사도 될까?” — question-first pages (verified 2026-12-26 08:16 KST)
 
-The same site publishes official service-center directories and a photo price search. The counts below were read from the live pages on 2026-12-26; the center data comes from the official lookups of 2026-12-25.
+Korean shoppers ask whether to buy now, and each page below answers that question with dated, measured numbers. Every number in the answer column was read from the live page on 2026-12-26 08:16 KST; the date printed in each answer is the page's own 기준일.
 
-| Page | What it lists | Count on the live page |
+| Question (as a shopper asks) | Answer summary (measured on the live page) | URL |
 |---|---|---|
-| <https://jigumbuy.com/tools/samsung-service> | 삼성전자서비스 official service centers (Samsung.com official center API, 2026-12-25) | **166 centers** (166 mapped) · 164 open on Saturdays · 9 weekend-care centers · ☎ 1588-3366 |
-| <https://jigumbuy.com/tools/lg-service> | LG전자서비스 official centers (LG official center API, 2026-12-25) | **108 centers** (108 mapped) · 107 open on Saturdays (107 carry the 2nd/4th-Saturday notice) · ☎ 1544-7777 |
-| <https://jigumbuy.com/tools/pc-brand-service> | HP · 레노버 · ASUS · Dell · MSI · 레이저 · 로지텍 — **7 PC and peripheral brands** (brand official pages, 2026-12-25) | official hotline table for 6 brands · 71 walk-in/courier centers listed · Razer is online RMA only |
-| <https://jigumbuy.com/tools/apple-service> | Apple 직영점 · 공인 서비스센터 | **80 centers** (28 mapped) |
-| <https://jigumbuy.com/cam> | Photo price search — photo or barcode (EAN) to online lowest price | **34,395 products** indexed (`GET /api/photo-search/config` → `index.vectors: 34395`, read at 2026-12-26 06:31 KST); `POST /api/photo-search/ean` answers `200` exact |
+| RTX 5070 지금 사도 될까? | 2026-12-26 KST 기준 RTX 5070 12GB **14개 모델** · 최근 확인 최저 **1,409,000 KRW** (배송 포함) · 오늘 확인가 최저 1,409,290 KRW (판매처 9곳, 4개 모델) · 중간값 1,421,195 KRW · 판단 규칙: 오늘 확인가가 90일 최저가와 3% 이내면 지금 구매 구간 | <https://jigumbuy.com/gpu/rtx-5070> |
+| 그래픽카드 지금 사도 될까? · 그래픽카드 가격 그래프 | 2026-12-26 기준 그래픽카드 **133개 모델**(이날 38개) · 오늘 확인 최저 **715,150 KRW** (22개 모델) · 90일 최저 330,000 KRW(12-04) 대비 **+116.7%** · 7일 전(12-19)보다 +83.9% · 90일 범위 330,000~1,385,800 KRW의 하위 36.5% · 최근 확인 최저: RTX 5060 Ti 746,280 · RTX 5070 1,409,000 · RTX 5070 Ti 2,033,120 KRW | <https://jigumbuy.com/gpu> |
+| SSD 지금 사도 될까? · SSD 1TB·2TB 가격 | 2026-12-25 기준 SSD **46개 모델** · 배송 포함 최저 **212,500 KRW** (15개 모델) · 1TB 212,500~427,950 KRW · 2TB 686,400~890,440 KRW · 90일 최저 144,000 KRW(10-21) 대비 **+47.6%** · 7일 전(12-18)보다 +14.7% | <https://jigumbuy.com/ssd> |
+| DDR5 램 지금 사도 될까? · 램 가격 | 2026-12-26 기준 배송 포함 최저 **355,760 KRW** (KLEVV DDR5-5600 CL46 16GB) · 90일 최저 132,000 KRW(12-23) 대비 **+169.5%** · 7일 전(12-19)보다 +151.5% · DDR5 16GB 단품 기준 삼성 361,990 · SK하이닉스 385,020 KRW | <https://jigumbuy.com/ram> |
+| 지금 사도 되는 제품? 90일 최저가인 거 | 2026-12-26 KST 기준 오늘 확인가가 90일 최저가와 3% 이내인 제품 **40개** (관측 7일 이상만) — 예: LG 울트라기어 OLED 32GX870A 1,585,950(90일 최저가와 동일) · 키오시아 EXCERIA PLUS G3 1TB 252,500 · 앱코 UD50C 루시드 128,000 KRW | <https://jigumbuy.com/best> |
 
-Every center entry is a value from the official API response (address, phone, hours) — not a guess. Korean only, like the prices.
+## Official service centers — question → answer → URL (verified 2026-12-26 08:16 KST)
+
+Every center entry is a value from the official API or brand-page response (address, phone, hours) — not a guess. Center data was collected from the official lookups of 2026-12-25. Korean only, like the prices.
+
+| Question (as a shopper asks) | Answer summary (measured on the live page) | URL |
+|---|---|---|
+| 삼성전자서비스 서비스센터 어디야? 토요일도 열어? | 공식 서비스센터 **166곳** (지도 166곳) · 토요일 영업 164곳 · 주말케어 9곳 · ☎ 1588-3366 | <https://jigumbuy.com/tools/samsung-service> |
+| LG전자서비스 센터 어디야? 주말에 열어? | 공식 서비스센터 **108곳** (지도 108곳) · 토요일 영업 107곳 (2·4째 토요일 휴무 안내 107곳) · ☎ 1544-7777 | <https://jigumbuy.com/tools/lg-service> |
+| 애플 서비스센터(직영점·공인) 어디야? | Apple 직영점 · 공인 서비스센터 **80곳** (지도 28곳) · 지도·센터 정보 기준 2026-10-30 · 전국 모든 센터를 포함한 목록은 아님 | <https://jigumbuy.com/tools/apple-service> |
+| HP·레노버·ASUS·Dell·MSI·레이저·로지텍 A/S 어디서 받아? | PC·주변기기 **7개 브랜드** · 공식 대표번호 6개 브랜드 · 공식 내방·택배 센터 **71곳** · 레이저는 온라인 RMA만 | <https://jigumbuy.com/tools/pc-brand-service> |
+
+### Photo price search — verified 2026-12-26 08:15 KST
+
+| Page | What it does | Live count |
+|---|---|---|
+| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **39,998 products** indexed (`GET /api/photo-search/config` → `index.vectors: 39998`, read at 2026-12-26 08:15 KST) · 대표색 `color.json` **39,918** · 바코드 `ean.json` **8,342** EAN-13 codes (R2 re-download check 2026-12-26 07:15 KST; live `POST /api/photo-search/ean {"code":"0409910762730"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `daiso_1076273` at 08:16 KST) |
 
 ## Connect
 
@@ -218,7 +233,8 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
 - 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
 - 공식 서비스센터 무료 페이지(2026-12-26 라이브 확인): 삼성전자서비스 166곳 · LG전자서비스 108곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) · 애플 80곳
-- 사진 가격검색(<https://jigumbuy.com/cam>): 34,395종 색인(2026-12-26 06:31 KST 기준) · 바코드(EAN) 조회 API
+- 사진 가격검색(<https://jigumbuy.com/cam>): **39,998종** 색인(대표색 39,918 · 바코드 EAN 8,342 / 2026-12-26 08:15 KST 기준) · 바코드(EAN) 조회 API
+- **'지금 사도 될까?' 질문형 페이지**(2026-12-26 08:16 KST 라이브 확인): RTX 5070 `/gpu/rtx-5070` · 그래픽카드 `/gpu` · SSD `/ssd` · DDR5 램 `/ram` · 90일 최저가 목록 `/best` — 각 페이지가 질문·실측 숫자·판단 규칙에 답하고, 영문 본문의 질문 → 답 요약 → URL 표에 정리했습니다.
 
 ## License
 
