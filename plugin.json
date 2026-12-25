@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jigumbuy",
+  "version": "1.4.0",
+  "description": "Korean PC parts & IT confirmed prices with dates from 지금사 (jigumbuy.com): search, 90-day price history, buy-timing verdict, 3D build and compatibility check. Read-only, no sign-in.",
+  "author": {
+    "name": "지금사 (jigumbuy.com)",
+    "url": "https://jigumbuy.com"
+  },
+  "homepage": "https://jigumbuy.com/mcp",
+  "repository": "https://github.com/suhany558-cmd/jigumbuy1",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "pc-build",
+    "pc-parts",
+    "korean-prices",
+    "price-comparison",
+    "3d-showroom"
+  ]
+}

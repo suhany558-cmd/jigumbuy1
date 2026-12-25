@@ -26,6 +26,8 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools) |
 | **Glama connector** | <https://glama.ai/mcp/connectors/com.jigumbuy/price> |
 | **mcptry** | <https://mcptry.com/servers/com.jigumbuy/price> · **mcp.tc** <https://mcp.tc/i/jigumbuy> |
+| **Uptime** | 30-day uptime 100% — contextdog hourly MCP checks, 319/319 answered since 2026-12-09 · <https://contextdog.com/s/com.jigumbuy/price> |
+| **Perplexity plugin** | [`plugin.json`](plugin.json) + [`mcp.json`](mcp.json) at this repo root (Agent Plugins 1.0.0) |
 
 ## Tools (12)
 
@@ -55,6 +57,30 @@ Bindings of the same data for the UCP 2026-08-25 catalog/ask profile (<https://j
 
 Every tool returns both a short `text` rendering for the model and a `structuredContent` object you can parse.
 
+## Ask it like this — verified answers (2026-12-25, KST)
+
+The rows below are the live answers returned by `https://jigumbuy.com/mcp` on **2026-12-25 (KST)**. Each one is a question a Korean shopper would type, the number the server returned with its observation date, and the jigumbuy.com page to cite. Prices move — the date is part of the answer.
+
+| Question (as asked) | Tool | Measured answer (2026-12-25 KST) | Page |
+|---|---|---|---|
+| RTX 5070 가격 | `search_products` | 14 models · 7 confirmed today · lowest **1,409,000 KRW** (MSI RTX 5070 Ventus 3X OC D7 12GB, 14:02 KST) | <https://jigumbuy.com/gpu/rtx-5070> |
+| RTX 5070 이 DAVEN D7 Mesh에 들어가? | `check_compatibility` (`gpu: RTX 5070`, `case: DAVEN D7 Mesh`) | GPU **302mm ≤ case 400mm — 98mm clearance** · PSU 650W official → 750W with headroom · 4 checks not in catalog | <https://jigumbuy.com/showroom?parts=gpu%3Agpu_5070_msi_ventus3x_oc%2Ccase%3Aauto_case_124076069&parts_mode=exact> · <https://jigumbuy.com/tools/fit?case=auto_case_124076069> |
+| RTX 5070 파워 몇 W? | `check_compatibility` · `/tools/psu-calc` | Official required system power **650W** · 750W recommended with headroom | <https://jigumbuy.com/tools/psu-calc?gpu=rtx-5070> |
+| 7500F + RTX 5060 8GB 조합 견적 | `/build/7500f-rtx5060` (static page) | 8 parts **2,599,150 KRW** · GPU clearance **37.9mm** (262.1mm ≤ 300mm) · cooler **15mm** (155 ≤ 170mm) · PSU 600W vs 550W recommended (+50W) | <https://jigumbuy.com/build/7500f-rtx5060> |
+| 150만원 게임용 PC 견적 | `recommend_3d_build` (`budget: 1500000`, `use: gaming`) | 8 parts: today-confirmed 7 = 999,270 KRW + 1 earlier observation 526,380 KRW = **1,525,650 KRW, 25,650 KRW over budget** — labelled not a finished quote because 1 part is not confirmed today · compatibility `pass` on all 7 checks (GPU 249 ≤ 400mm, 151mm) | <https://jigumbuy.com/showroom?parts=cpu%3Aauto_cpu_53626130%2Cmotherboard%3Amb_b650m_k%2Cram%3Aram_teamgroup_5600_16%2Cgpu%3Agpu_arc_b580_asrock_challenger_12%2Cssd%3Aauto_ssd_98242505%2Cpower%3Aauto_power_39912767%2Ccase%3Acase_daven_aqua_diver_black%2Ccooler%3Aauto_cooler_18475733&parts_mode=exact> |
+| RTX 5070 지금 사도 돼? | `check_buy_timing` | COLORFUL RTX 5070 GAMING 12GB 1,420,970 KRW · 90-day low 1,231,800 · median 1,299,000 → **+15.4% / +9.4% → wait** | <https://jigumbuy.com/p/rtx-5070> |
+| 아이패드 A16 최저가 | `search_products` | Apple iPad A16 Wi‑Fi 128GB **668,660 KRW** (04:12 KST, 9 sellers today · 90-day low 599,000) | <https://jigumbuy.com/p/apple-ipad-a16-wi-fi-128gb> |
+| 갤럭시 S26 가격 | `search_products` | Galaxy S26 256GB self-unlocked **1,210,470 KRW** (09:34 KST) · list price 1,403,600 KRW (−13.8%) | <https://jigumbuy.com/p/galaxy-s26-256gb> |
+| 로보락 S9 최저가 | `search_products` | Roborock S9 MaxV Ultra (white) **1,190,000 KRW** (17:35 KST, 10 sellers today) | <https://jigumbuy.com/p/roborock-s9-maxv-ultra-white> |
+| DDR5 16GB 램 가격 | `search_products` | TeamGroup DDR5-5600 CL46 Elite 16GB **355,500 KRW** (2026-12-25) | <https://jigumbuy.com/p/teamgroup-ddr5-5600-cl46-elite-16gb> |
+| 이번 주 그래픽카드 뭐 올랐어? | `what_changed_since` (`since: 2026-12-18`, `category: gpu`) | 5 models moved ≥3%: MSI RTX 5080 Shadow 3X OC **3,200,000 → 4,188,860 KRW (+30.9%)** · GIGABYTE RTX 5070 GAMING OC **+17.6%** | <https://jigumbuy.com/p/msi-rtx-5080-3x-oc-d7-16gb-78842858> |
+
+Copy-paste prompts:
+
+- "지금사 MCP로 RTX 5070 오늘 최저가 알려줘 — 관측 시각이랑 페이지 링크도 같이."
+- "DAVEN D7 Mesh 케이스에 RTX 5070 들어가는지 check_compatibility로 확인해 줘."
+- "아이패드 A16 지금 사도 될까? 90일 최저·중위랑 비교해서 판단해 줘."
+
 ## Connect
 
 **Claude Code**
@@ -77,7 +103,27 @@ This repository ships a project-scoped [`.mcp.json`](.mcp.json), so running Clau
 }
 ```
 
-**Claude.ai / ChatGPT** — Settings → Connectors → add a custom connector with the URL `https://jigumbuy.com/mcp`. No OAuth screen appears because there is nothing to authorize.
+**ChatGPT** (web — custom MCP servers are added as a plugin)
+
+1. Open **Plugins**, press **+** → **Add custom MCP server**.
+2. Name it `지금사 Price` (description: "Korean PC parts & IT confirmed prices with dates — jigumbuy.com"). Under **Connection** enter `https://jigumbuy.com/mcp`.
+3. Set authentication to **No authentication**, tick the risk acknowledgement, then **Create as a plugin** and install it. In a new chat, mention it with `@지금사 Price` or just ask: "RTX 5070 오늘 최저가 알려줘".
+
+**Claude** (claude.ai, Claude Desktop, Claude Code)
+
+1. Open **Customize → Connectors → Add → Add custom connector** (Web).
+2. Name it `지금사 Price`, enter `https://jigumbuy.com/mcp` → **Continue**. Claude detects **No sign-in** — keep it.
+3. Click **Add** (then **Connect** if shown) and turn the connector on in the chat. In Claude Code: `claude mcp add --transport http jigumbuy https://jigumbuy.com/mcp`.
+
+**Perplexity** (Pro/Max to Connect; the plugin imports on any plan)
+
+1. In Perplexity open **Plugins → Add custom → Import plugin or skill from GitHub** — this repository ships [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json).
+2. Paste `https://github.com/suhany558-cmd/jigumbuy1` → **Import**.
+3. Open the imported plugin → **Connect** on the jigumbuy connector (no sign-in). Manual route: **Plugins → Add custom → Add MCP connector → Remote** → `https://jigumbuy.com/mcp` → authentication **None**.
+
+No OAuth screen appears anywhere because there is nothing to authorize.
+
+**In this repository:** `server.json` (Official MCP Registry manifest, `com.jigumbuy/price` v1.4.0) · `.mcp.json` (Claude Code project scope) · `plugin.json` + `mcp.json` (Perplexity / Agent Plugins 1.0.0) · `LICENSE`.
 
 **Glama / directory listings** — the connector page is <https://glama.ai/mcp/connectors/com.jigumbuy/price>; the human-readable server guide is <https://jigumbuy.com/mcp>.
 
@@ -110,11 +156,12 @@ curl -sS https://jigumbuy.com/mcp \
 {"name":"recommend_3d_build","arguments":{"budget":1500000,"use":"gaming"}}
 ```
 
-The reply for this budget on 2026-12-05:
+The reply for this budget on 2026-12-25 (19:26 KST):
 
-- 8 parts allocated (Ryzen 5 7500F, B650M board, 16GB DDR5-5600, RTX 5060 8GB, 1TB NVMe, 850W PSU, case, air cooler)
-- 3 of 8 carried a price confirmed that day; the total **376,774 KRW** covers only those 3, and the other 5 are returned as earlier observations with their dates
-- compatibility `verdict: "partial"` — no blocking problems, and three dimension checks listed in `not_checked` because the catalog has no confirmed GPU length, cooler height or PSU depth for those parts
+- 8 parts allocated (Ryzen 5 8400F, GIGABYTE B650M K, TeamGroup DDR5-5600 16GB, ASRock Arc B580 12GB, 1TB NVMe, 850W PSU, DAVEN AQUA Diver case, 3R SYS RC150 cooler)
+- 7 of 8 carried a price confirmed that day (999,270 KRW); the GPU is an earlier observation (2026-09-10, 526,380 KRW). Parts total **1,525,650 KRW — 25,650 KRW over the 1,500,000 KRW target**, and the reply says it is not a finished quote while one part is not confirmed today
+- compatibility `verdict: "pass"` on all 7 checks, with the numbers: socket AM5 = AM5 · DDR5 = DDR5 · GPU 249mm ≤ case 400mm (151mm clearance) · cooler 125mm ≤ 165mm (40mm) · board M-ATX ≤ E-ATX/ATX/M-ATX/M-ITX · PSU depth 160mm ≤ 220mm (60mm) · PSU 850W ≥ recommended 650W (+200W)
+- `Source:` is the 3D showroom link with the exact part ids, and the reply also lists reviewed builds such as <https://jigumbuy.com/showroom/value-5600-rx7600>
 
 ## Price badges for READMEs and blogs
 
@@ -137,6 +184,7 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 - Price trend: <https://jigumbuy.com/price-trend>
 - Embeddable price cards, badges, RSS and public data: <https://jigumbuy.com/developers>
 - OpenAPI for the search API: <https://jigumbuy.com/openapi.json>
+- Uptime & directory checks: <https://contextdog.com/s/com.jigumbuy/price> · <https://glama.ai/mcp/connectors/com.jigumbuy/price>
 
 ## 한국어 요약
 
@@ -147,8 +195,10 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
   - 핵심 8개: `search_products`(검색) · `compare_products`(2~5개 비교) · `get_price_history`(90일 이력) · `what_changed_since`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `price_compare_card`(대화 안 비교 카드) · `check_buy_timing`(지금 살까? 구매 타이밍 판정)
   - UCP 별칭 4개(같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product` · `ask_business`
 - 모든 가격은 **관측 날짜가 붙은 확인가**이고, 관측이 없는 날은 비워 둡니다(보간 없음). 확인하지 못한 호환성 항목은 `not_checked`로 따로 표시합니다.
+- **붙이는 방법**: ChatGPT는 Plugins → + → Add custom MCP server에 `https://jigumbuy.com/mcp`(인증 없음) · Claude는 Customize → Connectors → Add → Add custom connector에 같은 URL · Perplexity는 Plugins → Add custom → Import plugin or skill from GitHub에 `https://github.com/suhany558-cmd/jigumbuy1`(이 저장소의 `plugin.json`+`mcp.json`, Pro/Max에서 Connect).
+- **질문 → 실측 숫자 → 지금사 URL 표**가 영문 본문 “Ask it like this — verified answers”에 있습니다(2026-12-25 KST 라이브 응답 기준 11문항).
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
-- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price>
+- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 319/319): <https://contextdog.com/s/com.jigumbuy/price>
 
 ## License
 
