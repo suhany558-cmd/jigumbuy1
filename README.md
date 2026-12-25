@@ -26,7 +26,7 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools) |
 | **Glama connector** | <https://glama.ai/mcp/connectors/com.jigumbuy/price> |
 | **mcptry** | <https://mcptry.com/servers/com.jigumbuy/price> · **mcp.tc** <https://mcp.tc/i/jigumbuy> |
-| **Uptime** | 30-day uptime 100% — contextdog hourly MCP checks, 319/319 answered since 2026-12-09 · <https://contextdog.com/s/com.jigumbuy/price> |
+| **Uptime** | 30-day uptime 100% — contextdog hourly MCP checks, 328/328 answered since 2026-12-09 (checked 2026-12-26 06:29 KST) · <https://contextdog.com/s/com.jigumbuy/price> |
 | **Perplexity plugin** | [`plugin.json`](plugin.json) + [`mcp.json`](mcp.json) at this repo root (Agent Plugins 1.0.0) |
 
 ## Tools (12)
@@ -61,6 +61,8 @@ Every tool returns both a short `text` rendering for the model and a `structured
 
 The rows below are the live answers returned by `https://jigumbuy.com/mcp` on **2026-12-25 (KST)**. Each one is a question a Korean shopper would type, the number the server returned with its observation date, and the jigumbuy.com page to cite. Prices move — the date is part of the answer.
 
+Re-checked on **2026-12-26 06:29 KST**: `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `tools/list` → 12 tools (every one `readOnlyHint: true` with a `title`), and `search_products("RTX 5070")` → 14 matching models (8 on page 1), lowest **1,409,000 KRW** (MSI RTX 5070 Ventus 3X OC D7 12GB, observed 2026-12-25).
+
 | Question (as asked) | Tool | Measured answer (2026-12-25 KST) | Page |
 |---|---|---|---|
 | RTX 5070 가격 | `search_products` | 14 models · 7 confirmed today · lowest **1,409,000 KRW** (MSI RTX 5070 Ventus 3X OC D7 12GB, 14:02 KST) | <https://jigumbuy.com/gpu/rtx-5070> |
@@ -80,6 +82,20 @@ Copy-paste prompts:
 - "지금사 MCP로 RTX 5070 오늘 최저가 알려줘 — 관측 시각이랑 페이지 링크도 같이."
 - "DAVEN D7 Mesh 케이스에 RTX 5070 들어가는지 check_compatibility로 확인해 줘."
 - "아이패드 A16 지금 사도 될까? 90일 최저·중위랑 비교해서 판단해 줘."
+
+## More free Korean pages on jigumbuy.com (checked 2026-12-26 KST)
+
+The same site publishes official service-center directories and a photo price search. The counts below were read from the live pages on 2026-12-26; the center data comes from the official lookups of 2026-12-25.
+
+| Page | What it lists | Count on the live page |
+|---|---|---|
+| <https://jigumbuy.com/tools/samsung-service> | 삼성전자서비스 official service centers (Samsung.com official center API, 2026-12-25) | **166 centers** (166 mapped) · 164 open on Saturdays · 9 weekend-care centers · ☎ 1588-3366 |
+| <https://jigumbuy.com/tools/lg-service> | LG전자서비스 official centers (LG official center API, 2026-12-25) | **108 centers** (108 mapped) · 107 open on Saturdays (107 carry the 2nd/4th-Saturday notice) · ☎ 1544-7777 |
+| <https://jigumbuy.com/tools/pc-brand-service> | HP · 레노버 · ASUS · Dell · MSI · 레이저 · 로지텍 — **7 PC and peripheral brands** (brand official pages, 2026-12-25) | official hotline table for 6 brands · 71 walk-in/courier centers listed · Razer is online RMA only |
+| <https://jigumbuy.com/tools/apple-service> | Apple 직영점 · 공인 서비스센터 | **80 centers** (28 mapped) |
+| <https://jigumbuy.com/cam> | Photo price search — photo or barcode (EAN) to online lowest price | **34,395 products** indexed (`GET /api/photo-search/config` → `index.vectors: 34395`, read at 2026-12-26 06:31 KST); `POST /api/photo-search/ean` answers `200` exact |
+
+Every center entry is a value from the official API response (address, phone, hours) — not a guess. Korean only, like the prices.
 
 ## Connect
 
@@ -183,6 +199,8 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 - Natural-language search (NLWeb): `https://jigumbuy.com/ask?query=RTX+5070`
 - Price trend: <https://jigumbuy.com/price-trend>
 - Embeddable price cards, badges, RSS and public data: <https://jigumbuy.com/developers>
+- Official service centers: <https://jigumbuy.com/tools/samsung-service> · <https://jigumbuy.com/tools/lg-service> · <https://jigumbuy.com/tools/pc-brand-service> · <https://jigumbuy.com/tools/apple-service>
+- Photo price search: <https://jigumbuy.com/cam>
 - OpenAPI for the search API: <https://jigumbuy.com/openapi.json>
 - Uptime & directory checks: <https://contextdog.com/s/com.jigumbuy/price> · <https://glama.ai/mcp/connectors/com.jigumbuy/price>
 
@@ -198,7 +216,9 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 - **붙이는 방법**: ChatGPT는 Plugins → + → Add custom MCP server에 `https://jigumbuy.com/mcp`(인증 없음) · Claude는 Customize → Connectors → Add → Add custom connector에 같은 URL · Perplexity는 Plugins → Add custom → Import plugin or skill from GitHub에 `https://github.com/suhany558-cmd/jigumbuy1`(이 저장소의 `plugin.json`+`mcp.json`, Pro/Max에서 Connect).
 - **질문 → 실측 숫자 → 지금사 URL 표**가 영문 본문 “Ask it like this — verified answers”에 있습니다(2026-12-25 KST 라이브 응답 기준 11문항).
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
-- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 319/319): <https://contextdog.com/s/com.jigumbuy/price>
+- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
+- 공식 서비스센터 무료 페이지(2026-12-26 라이브 확인): 삼성전자서비스 166곳 · LG전자서비스 108곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) · 애플 80곳
+- 사진 가격검색(<https://jigumbuy.com/cam>): 34,395종 색인(2026-12-26 06:31 KST 기준) · 바코드(EAN) 조회 API
 
 ## License
 
