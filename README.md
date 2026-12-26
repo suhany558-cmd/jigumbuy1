@@ -5,6 +5,8 @@
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25-6f42c1)](https://modelcontextprotocol.io)
 [![transport](https://img.shields.io/badge/transport-streamable%20HTTP-2ea043)](#connect)
 [![auth](https://img.shields.io/badge/auth-none%20%C2%B7%20read--only-lightgrey)](#tools)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-suhany558-cmd-jigumbuy1-b2a82313/badge.svg)](https://www.tensorblock.co/mcp/servers/github-suhany558-cmd-jigumbuy1-b2a82313)
+
 
 [지금사 (jigumbuy.com)](https://jigumbuy.com) is a Korean price-comparison site for PC parts and consumer IT gear. Its main feature is a [3D PC build showroom](https://jigumbuy.com/showroom) where you pick a case, cooler, GPU and the rest and see the assembled build before buying.
 
