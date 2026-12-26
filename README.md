@@ -7,6 +7,16 @@
 [![auth](https://img.shields.io/badge/auth-none%20%C2%B7%20read--only-lightgrey)](#tools)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-suhany558-cmd-jigumbuy1-b2a82313/badge.svg)](https://www.tensorblock.co/mcp/servers/github-suhany558-cmd-jigumbuy1-b2a82313)
 
+## 한국어 요약
+
+**지금사(jigumbuy.com)**는 한국 PC 부품·IT 제품 가격비교 사이트이며, 부품을 골라 조립된 모습을 먼저 보는 [3D PC 조립 쇼룸](https://jigumbuy.com/showroom)을 운영합니다. 이 저장소는 지금사 원격 MCP 서버(`https://jigumbuy.com/mcp`)의 공개 안내 문서입니다(서버 소스는 비공개, 문서만 공개).
+
+- **실측 시세**: 판매처에서 확인한 배송비 포함 확인가를 관측일(KST)과 함께 돌려줍니다. 가격은 원(KRW) 기준이며 쿠폰·카드·재고에 따라 결제 금액은 달라질 수 있습니다.
+- **도구 14개** (라이브 `tools/list` 2026-12-26 KST 기준): 제품 검색 `search_products`, 2~5개 가격 비교, 90일 가격 이력, 기간별 가격 변동, 예산·용도별 3D PC 조립 견적, 부품 호환성 검사, 구매 타이밍 판정, UCP 별칭 도구 4개, 자료 검색·원문 조회 2개.
+- **무인증·읽기 전용**: API 키·OAuth·가입이 필요 없습니다. 어떤 도구도 주문·결제·계정 변경을 하지 않습니다.
+- **공개 서비스센터 페이지 4종**: 삼성전자서비스 166곳 · LG전자서비스 108곳 · 애플 직영·공인 80곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) — <https://jigumbuy.com/tools/samsung-service> · <https://jigumbuy.com/tools/lg-service> · <https://jigumbuy.com/tools/apple-service> · <https://jigumbuy.com/tools/pc-brand-service>
+- **사진·바코드 가격검색 카탈로그**: 44,912종 · EAN-13 바코드 13,256종 (2026-12-26 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **연결**: `https://jigumbuy.com/mcp` — Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
 
 [지금사 (jigumbuy.com)](https://jigumbuy.com) is a Korean price-comparison site for PC parts and consumer IT gear. Its main feature is a [3D PC build showroom](https://jigumbuy.com/showroom) where you pick a case, cooler, GPU and the rest and see the assembled build before buying.
 
