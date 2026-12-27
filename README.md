@@ -1,5 +1,6 @@
 # 지금사 Price MCP — Korean PC parts & IT price data for AI assistants
 
+[![Listed on MCPMails](https://mcpmails.com/directory/badge/jigumbuy-price-korean-pc-it-price-mcp.svg)](https://mcpmails.com/directory/jigumbuy-price-korean-pc-it-price-mcp)
 [![mcptry](https://mcptry.com/badge/com.jigumbuy/price)](https://mcptry.com/servers/com.jigumbuy/price)
 [![Jigumbuy Price MCP connector](https://glama.ai/mcp/connectors/com.jigumbuy/price/badges/score.svg)](https://glama.ai/mcp/connectors/com.jigumbuy/price)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25-6f42c1)](https://modelcontextprotocol.io)
@@ -12,10 +13,12 @@
 **지금사(jigumbuy.com)**는 한국 PC 부품·IT 제품 가격비교 사이트이며, 부품을 골라 조립된 모습을 먼저 보는 [3D PC 조립 쇼룸](https://jigumbuy.com/showroom)을 운영합니다. 이 저장소는 지금사 원격 MCP 서버(`https://jigumbuy.com/mcp`)의 공개 안내 문서입니다(서버 소스는 비공개, 문서만 공개).
 
 - **실측 시세**: 판매처에서 확인한 배송비 포함 확인가를 관측일(KST)과 함께 돌려줍니다. 가격은 원(KRW) 기준이며 쿠폰·카드·재고에 따라 결제 금액은 달라질 수 있습니다.
-- **도구 14개** (라이브 `tools/list` 2026-12-26 KST 기준): 제품 검색 `search_products`, 2~5개 가격 비교, 90일 가격 이력, 기간별 가격 변동, 예산·용도별 3D PC 조립 견적, 부품 호환성 검사, 구매 타이밍 판정, UCP 별칭 도구 4개, 자료 검색·원문 조회 2개.
+- **도구 14개** (라이브 `tools/list` 2026-12-27 KST 기준): 제품 검색 `search_products`, 2~5개 가격 비교, 90일 가격 이력, 기간별 가격 변동, 예산·용도별 3D PC 조립 견적, 부품 호환성 검사, 구매 타이밍 판정, UCP 별칭 도구 4개, 자료 검색·원문 조회 2개.
 - **무인증·읽기 전용**: API 키·OAuth·가입이 필요 없습니다. 어떤 도구도 주문·결제·계정 변경을 하지 않습니다.
 - **공개 서비스센터 페이지 4종**: 삼성전자서비스 166곳 · LG전자서비스 108곳 · 애플 직영·공인 80곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) — <https://jigumbuy.com/tools/samsung-service> · <https://jigumbuy.com/tools/lg-service> · <https://jigumbuy.com/tools/apple-service> · <https://jigumbuy.com/tools/pc-brand-service>
-- **사진·바코드 가격검색 카탈로그**: 44,912종 · EAN-13 바코드 13,256종 (2026-12-26 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **사진·바코드 가격검색 카탈로그**: 49,528종 · EAN-13 바코드 17,872종 (2026-12-27 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **네이버 AI 브리핑 인용**: 2026-12-27 KST 실측에서 네이버 통합검색 'SSD 가격 그래프'의 AI 브리핑 답변이 지금사 `/ssd`의 90일 관측 수치(144,000원~301,500원, 오늘 212,500원, 90일 최저 대비 +47.6%)를 출처 칩 `지금사`와 함께 인용했습니다.
+- **3D 쇼룸 placeholder 0**: 비GPU 부품의 placeholder GLB가 0개입니다(gpu·cooler·ram·ssd·psu·board·cpu·case 전 카테고리 0, 211차 재제작 완료 · 2026-12-26 KST)
 - **연결**: `https://jigumbuy.com/mcp` — Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
 
 [지금사 (jigumbuy.com)](https://jigumbuy.com) is a Korean price-comparison site for PC parts and consumer IT gear. Its main feature is a [3D PC build showroom](https://jigumbuy.com/showroom) where you pick a case, cooler, GPU and the rest and see the assembled build before buying.
@@ -41,9 +44,9 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Uptime** | 30-day uptime 100% — contextdog hourly MCP checks, 328/328 answered since 2026-12-09 (checked 2026-12-26 06:29 KST) · <https://contextdog.com/s/com.jigumbuy/price> |
 | **Perplexity plugin** | [`plugin.json`](plugin.json) + [`mcp.json`](mcp.json) at this repo root (Agent Plugins 1.0.0) |
 
-## Tools (12)
+## Tools (14)
 
-Eight core tools plus four UCP alias tools. Every tool is read-only (`readOnlyHint: true`).
+Eight core tools, two guide/citation lookup tools (`search` → `fetch`), and four UCP alias tools. Every tool is read-only (`readOnlyHint: true`).
 
 | Tool | What it answers | Main arguments |
 |---|---|---|
@@ -55,6 +58,8 @@ Eight core tools plus four UCP alias tools. Every tool is read-only (`readOnlyHi
 | `check_compatibility` | "Does this GPU fit that case?" — checks CPU socket, motherboard form factor, RAM type, GPU length, cooler height, PSU depth | `parts` (`cpu`, `motherboard`, `ram`, `gpu`, `ssd`, `power`, `case`, `cooler`) |
 | `price_compare_card` | "Show that comparison as a table" — renders a 2–5 product comparison as an in-chat card (MCP App UI); clients that cannot render the card receive the same comparison as text | `product_ids` or `queries` |
 | `check_buy_timing` | "Should I buy now or wait?" — compares today's price with the 90-day observed low and median and returns a `buy` / `wait` / `hold` verdict with the numbers behind it and a citation URL | `product_id` or `query`, `days` (default 90) |
+| `search` | "Find a guide or evidence record for this question" — searches Jigumbuy comparison guides and product evidence records by exact model name or question; returns compact result ids with canonical URLs for the `fetch` step | `query` (1–120 chars, Korean or English) |
+| `fetch` | "Open the exact record behind that id" — returns the canonical URL, full text and, when observed, the KRW price, source and KST time. External URLs are rejected | `id` (exact id returned by `search`) |
 
 ### UCP alias tools (4)
 
@@ -73,7 +78,7 @@ Every tool returns both a short `text` rendering for the model and a `structured
 
 The rows below are the live answers returned by `https://jigumbuy.com/mcp` on **2026-12-25 (KST)**. Each one is a question a Korean shopper would type, the number the server returned with its observation date, and the jigumbuy.com page to cite. Prices move — the date is part of the answer.
 
-Re-checked on **2026-12-26 06:29 KST**: `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `tools/list` → 12 tools (every one `readOnlyHint: true` with a `title`), and `search_products("RTX 5070")` → 14 matching models (8 on page 1), lowest **1,409,000 KRW** (MSI RTX 5070 Ventus 3X OC D7 12GB, observed 2026-12-25).
+Re-checked on **2026-12-27 09:58–10:01 KST**: `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `tools/list` → 14 tools (every one `readOnlyHint: true` with a `title`), and `search_products("RTX 5070", limit 3)` → 14 matching models, lowest in the first 3 results **1,410,000 KRW** (이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB, observed 2026-12-21).
 
 | Question (as asked) | Tool | Measured answer (2026-12-25 KST) | Page |
 |---|---|---|---|
@@ -118,11 +123,11 @@ Every center entry is a value from the official API or brand-page response (addr
 | 애플 서비스센터(직영점·공인) 어디야? | Apple 직영점 · 공인 서비스센터 **80곳** (지도 28곳) · 지도·센터 정보 기준 2026-10-30 · 전국 모든 센터를 포함한 목록은 아님 | <https://jigumbuy.com/tools/apple-service> |
 | HP·레노버·ASUS·Dell·MSI·레이저·로지텍 A/S 어디서 받아? | PC·주변기기 **7개 브랜드** · 공식 대표번호 6개 브랜드 · 공식 내방·택배 센터 **71곳** · 레이저는 온라인 RMA만 | <https://jigumbuy.com/tools/pc-brand-service> |
 
-### Photo price search — verified 2026-12-26 08:15 KST
+### Photo price search — verified 2026-12-27 10:00 KST
 
 | Page | What it does | Live count |
 |---|---|---|
-| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **39,998 products** indexed (`GET /api/photo-search/config` → `index.vectors: 39998`, read at 2026-12-26 08:15 KST) · 대표색 `color.json` **39,918** · 바코드 `ean.json` **8,342** EAN-13 codes (R2 re-download check 2026-12-26 07:15 KST; live `POST /api/photo-search/ean {"code":"0409910762730"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `daiso_1076273` at 08:16 KST) |
+| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **49,528 products** indexed (`GET /api/photo-search/config` → `index.vectors: 49528`, read at 2026-12-27 10:00 KST) · 대표색 `color.json` **49,438** · 바코드 `ean.json` **17,872** EAN-13 codes (baseline check 2026-12-27 05:47 KST; live `POST /api/photo-search/ean {"code":"4901381003061"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `lohaco_4901381003061` at 10:10 KST) |
 
 ## Connect
 
@@ -192,6 +197,8 @@ curl -sS https://jigumbuy.com/mcp \
 - **Not a store.** jigumbuy.com is not the seller and is not a party to payment, shipping or returns. Prices are observations, not offers, and stock can change between the observation and the click.
 - **Korean market only.** Product names are mostly Korean retail names (e.g. `이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB`), so query with a model number when possible.
 - **Attribution.** If you publish an answer built from this server, cite `지금사 (jigumbuy.com)` with the product link and the observation date.
+- **Cited by Naver AI Briefing (2026-12-27 KST).** In a live Naver search for `SSD 가격 그래프`, the AI Briefing answer quoted jigumbuy.com's 90-day observed SSD prices (lowest 144,000–301,500 KRW, today 212,500 KRW, +47.6% above the 90-day low) with `지금사` attached as a source chip. Page: <https://jigumbuy.com/ssd>
+- **3D showroom placeholders: 0 (2026-12-26 KST).** The 3D build showroom's part catalog has no placeholder GLB models left — 0 across every category (gpu, cooler, ram, ssd, psu, board, cpu, case).
 
 ## Example: a 1.5M KRW gaming build
 
@@ -236,8 +243,9 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 지금사는 한국 PC 부품·IT 기기의 가격을 판매처에서 확인해 날짜와 함께 보여주는 사이트이고, 3D 쇼룸에서 조립 모습을 미리 볼 수 있습니다. 이 저장소는 그 사이트의 원격 MCP 서버(`https://jigumbuy.com/mcp`) 연결 안내 문서입니다. 서버는 지금사가 운영하며 소스는 비공개입니다.
 
 - 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25`, 서버 `jigumbuy-price` v1.4.0
-- 도구 12개 = 핵심 8개 + UCP 별칭 4개
+- 도구 14개 = 핵심 8개 + 자료 검색·원문 조회 2개 + UCP 별칭 4개
   - 핵심 8개: `search_products`(검색) · `compare_products`(2~5개 비교) · `get_price_history`(90일 이력) · `what_changed_since`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `price_compare_card`(대화 안 비교 카드) · `check_buy_timing`(지금 살까? 구매 타이밍 판정)
+  - 자료 검색·원문 조회 2개: `search`(비교 가이드·제품 근거 자료 검색 → 결과 id) · `fetch`(그 id의 원문 주소·본문·확인가)
   - UCP 별칭 4개(같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product` · `ask_business`
 - 모든 가격은 **관측 날짜가 붙은 확인가**이고, 관측이 없는 날은 비워 둡니다(보간 없음). 확인하지 못한 호환성 항목은 `not_checked`로 따로 표시합니다.
 - **붙이는 방법**: ChatGPT는 Plugins → + → Add custom MCP server에 `https://jigumbuy.com/mcp`(인증 없음) · Claude는 Customize → Connectors → Add → Add custom connector에 같은 URL · Perplexity는 Plugins → Add custom → Import plugin or skill from GitHub에 `https://github.com/suhany558-cmd/jigumbuy1`(이 저장소의 `plugin.json`+`mcp.json`, Pro/Max에서 Connect).
@@ -245,7 +253,9 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
 - 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
 - 공식 서비스센터 무료 페이지(2026-12-26 라이브 확인): 삼성전자서비스 166곳 · LG전자서비스 108곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) · 애플 80곳
-- 사진 가격검색(<https://jigumbuy.com/cam>): **39,998종** 색인(대표색 39,918 · 바코드 EAN 8,342 / 2026-12-26 08:15 KST 기준) · 바코드(EAN) 조회 API
+- 사진 가격검색(<https://jigumbuy.com/cam>): **49,528종** 색인(대표색 49,438 · 바코드 EAN 17,872 / 2026-12-27 10:00 KST 기준) · 바코드(EAN) 조회 API
+- 네이버 AI 브리핑 인용(2026-12-27 KST): 'SSD 가격 그래프' 질의 답변이 지금사 `/ssd`의 90일 관측 수치를 출처 칩 `지금사`와 함께 인용
+- 3D 쇼룸 placeholder 0: 비GPU 부품 placeholder GLB 전 카테고리 0개(2026-12-26 KST)
 - **'지금 사도 될까?' 질문형 페이지**(2026-12-26 08:16 KST 라이브 확인): RTX 5070 `/gpu/rtx-5070` · 그래픽카드 `/gpu` · SSD `/ssd` · DDR5 램 `/ram` · 90일 최저가 목록 `/best` — 각 페이지가 질문·실측 숫자·판단 규칙에 답하고, 영문 본문의 질문 → 답 요약 → URL 표에 정리했습니다.
 
 ## License
