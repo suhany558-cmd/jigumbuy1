@@ -7,6 +7,7 @@
 [![transport](https://img.shields.io/badge/transport-streamable%20HTTP-2ea043)](#connect)
 [![auth](https://img.shields.io/badge/auth-none%20%C2%B7%20read--only-lightgrey)](#tools)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-suhany558-cmd-jigumbuy1-b2a82313/badge.svg)](https://www.tensorblock.co/mcp/servers/github-suhany558-cmd-jigumbuy1-b2a82313)
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
 ## 한국어 요약
 
