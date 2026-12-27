@@ -13,13 +13,15 @@
 **지금사(jigumbuy.com)**는 한국 PC 부품·IT 제품 가격비교 사이트이며, 부품을 골라 조립된 모습을 먼저 보는 [3D PC 조립 쇼룸](https://jigumbuy.com/showroom)을 운영합니다. 이 저장소는 지금사 원격 MCP 서버(`https://jigumbuy.com/mcp`)의 공개 안내 문서입니다(서버 소스는 비공개, 문서만 공개).
 
 - **실측 시세**: 판매처에서 확인한 배송비 포함 확인가를 관측일(KST)과 함께 돌려줍니다. 가격은 원(KRW) 기준이며 쿠폰·카드·재고에 따라 결제 금액은 달라질 수 있습니다.
-- **도구 14개** (라이브 `tools/list` 2026-12-27 KST 기준): 제품 검색 `search_products`, 2~5개 가격 비교, 90일 가격 이력, 기간별 가격 변동, 예산·용도별 3D PC 조립 견적, 부품 호환성 검사, 구매 타이밍 판정, UCP 별칭 도구 4개, 자료 검색·원문 조회 2개.
+- **`/mcp` 가격 서버 도구 10개** (라이브 `tools/list` 2026-12-27 KST 기준 · `jigumbuy-price` v1.4.0): 제품 검색 `search_products`, 제품 조회 `get_product`, 2~5개 가격 비교 `compare_products`, 90일 가격 이력 `get_price_history`, 기간별 가격 변동 `list_price_changes`, 예산·용도별 3D PC 조립 견적 `recommend_3d_build`, 부품 호환성 검사 `check_compatibility`, 구매 타이밍 판정 `check_buy_timing`, 자료 검색 `search_guides`, 원문 조회 `fetch_record`. UCP 2026-08-25 별칭 4개(`search_catalog`, `lookup_catalog`, `get_product`, `ask_business`)는 별도 엔드포인트 `/mcp-ucp`에 있습니다(합계 14개).
+- **`/mcp-life` 라이프 서버 도구 20개** (라이브 `tools/list` 2026-12-27 KST · `jigumbuy-life` v1.5.0): 가전 소모품 유지비 `estimate_maintenance_cost`, 수리 vs 교체 `repair_vs_replace`, 구매 vs 렌탈 TCO `compare_buy_vs_rental`·`list_rental_tco_top`, 가전 환급 `check_appliance_rebate`·`list_active_rebates_kr`, 세일·신상 캘린더 `list_upcoming_sales_kr`·`check_launch_wait_advice`, 매장 카탈로그 `search_store_catalog`, 전공별 노트북 `recommend_laptop_by_major`, TV·모니터 호환 `recommend_tv_monitor_compat`, 가전 설치 추가금 `estimate_appliance_install_fee`, 파워뱅크·모니터암·메시 `calc_power_mount_mesh`, 그리고 라이프 7도구 — 혼수 가전 패키지 예산 `calc_appliance_bundle_budget`, OLED 번인 보증 `compare_oled_burnin`, 카메라·렌즈·드론 `recommend_camera_lens_drone`, 반려동물 유지비 `calc_pet_consumable_cost`, 육아 월 예산 `calc_baby_stage_budget`, 해외여행 전압·보조배터리 `check_travel_voltage_baggage`, 생필품 단위당 가격 `calc_daily_consumable_unit`.
 - **무인증·읽기 전용**: API 키·OAuth·가입이 필요 없습니다. 어떤 도구도 주문·결제·계정 변경을 하지 않습니다.
 - **공개 서비스센터 페이지 4종**: 삼성전자서비스 166곳 · LG전자서비스 108곳 · 애플 직영·공인 80곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) — <https://jigumbuy.com/tools/samsung-service> · <https://jigumbuy.com/tools/lg-service> · <https://jigumbuy.com/tools/apple-service> · <https://jigumbuy.com/tools/pc-brand-service>
-- **사진·바코드 가격검색 카탈로그**: 49,528종 · EAN-13 바코드 17,872종 (2026-12-27 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **사진·바코드 가격검색 카탈로그**: **55,128종** · EAN-13 바코드 **29,025종** (2026-12-27 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **AI 직답 가이드 11장** (2026-12-27 KST 라이브 · 각 `.md` 미러 포함): `/guide/laptop-major-2027` · `/guide/tv-monitor-hdmi21-2027` · `/guide/appliance-install-fee-2027` · `/guide/power-mount-mesh-calc-2027` · `/guide/oled-tv-burnin-2027` · `/guide/appliance-bundle-2027` · `/guide/camera-lens-drone-2027` · `/guide/pet-cost-calculator-2027` · `/guide/baby-stage-budget-2027` · `/guide/travel-voltage-battery-2027` · `/guide/daily-unit-price-2027` — 영문 본문 “AI-answer guides” 절
 - **네이버 AI 브리핑 인용**: 2026-12-27 KST 실측에서 네이버 통합검색 'SSD 가격 그래프'의 AI 브리핑 답변이 지금사 `/ssd`의 90일 관측 수치(144,000원~301,500원, 오늘 212,500원, 90일 최저 대비 +47.6%)를 출처 칩 `지금사`와 함께 인용했습니다.
 - **3D 쇼룸 placeholder 0**: 비GPU 부품의 placeholder GLB가 0개입니다(gpu·cooler·ram·ssd·psu·board·cpu·case 전 카테고리 0, 211차 재제작 완료 · 2026-12-26 KST)
-- **연결**: `https://jigumbuy.com/mcp` — Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
+- **연결**: `https://jigumbuy.com/mcp` (가격 10도구) · `https://jigumbuy.com/mcp-life` (라이프 20도구) · `https://jigumbuy.com/mcp-ucp` (UCP 별칭 4도구) — Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
 
 [지금사 (jigumbuy.com)](https://jigumbuy.com) is a Korean price-comparison site for PC parts and consumer IT gear. Its main feature is a [3D PC build showroom](https://jigumbuy.com/showroom) where you pick a case, cooler, GPU and the rest and see the assembled build before buying.
 
@@ -31,6 +33,8 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Transport** | Streamable HTTP, JSON-RPC 2.0 over `POST` |
 | **Protocol version** | `2025-11-25` (older client versions are negotiated down on `initialize`) |
 | **Server** | `jigumbuy-price` v1.4.0 |
+| **Second server** | `https://jigumbuy.com/mcp-life` — `jigumbuy-life` v1.5.0, **20 tools** (appliance care, sales calendar, store catalog, high-ticket guides and 7 new daily-life calculators) |
+| **UCP alias endpoint** | `https://jigumbuy.com/mcp-ucp` — 4 UCP 2026-08-25 alias tools (`search_catalog`, `lookup_catalog`, `get_product`, `ask_business`) |
 | **Auth** | none — no API key, no OAuth, no sign-up |
 | **Writes** | read-only. Every tool carries `readOnlyHint: true`; the server never places an order, changes a price, or touches a user account |
 | **Market** | South Korea, prices in KRW, dates in KST |
@@ -38,47 +42,136 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Manifest** | <https://jigumbuy.com/.well-known/mcp.json> (tool `inputSchema` included) |
 | **Machine index** | <https://jigumbuy.com/llms.txt> · <https://jigumbuy.com/.well-known/agent.json> |
 | **Official MCP Registry** | `com.jigumbuy/price` · manifest in this repo: [`server.json`](server.json) |
-| **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools) |
+| **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools · endpoint `https://jigumbuy.com/mcp-ucp`) |
 | **Glama connector** | <https://glama.ai/mcp/connectors/com.jigumbuy/price> |
 | **mcptry** | <https://mcptry.com/servers/com.jigumbuy/price> · **mcp.tc** <https://mcp.tc/i/jigumbuy> |
 | **Uptime** | 30-day uptime 100% — contextdog hourly MCP checks, 328/328 answered since 2026-12-09 (checked 2026-12-26 06:29 KST) · <https://contextdog.com/s/com.jigumbuy/price> |
 | **Perplexity plugin** | [`plugin.json`](plugin.json) + [`mcp.json`](mcp.json) at this repo root (Agent Plugins 1.0.0) |
 
-## Tools (14)
+## Tools — `/mcp` (10) + `/mcp-ucp` (4 UCP aliases) = 14
 
-Eight core tools, two guide/citation lookup tools (`search` → `fetch`), and four UCP alias tools. Every tool is read-only (`readOnlyHint: true`).
+`/mcp` (`jigumbuy-price` v1.4.0) exposes ten tools: eight price/PC tools plus two guide/citation lookup tools (`search_guides` → `fetch_record`). The four UCP alias tools live on a separate endpoint, `/mcp-ucp`. Every tool is read-only (`readOnlyHint: true` with a Korean `title`).
 
 | Tool | What it answers | Main arguments |
 |---|---|---|
-| `search_products` | "Find this part / IT product" — returns matches with the confirmed price and the date it was observed | `query`, `limit` (1–20, default 8), `page`, `category` (e.g. `gpu`, `cpu`, `ram`, `ssd`) |
-| `compare_products` | "Which of these is cheaper?" — 2–5 products side by side: today's confirmed price, seller count, observation time, and the difference from the cheapest | `product_ids` or `queries` |
-| `get_price_history` | "Is now a good time to buy?" — up to 90 days of daily min/max confirmed prices | `product_id` or `query`, `days` (7–90, default 90) |
-| `what_changed_since` | "What moved this week?" — products whose confirmed price actually changed since a date, sorted by change rate | `since` (YYYY-MM-DD KST, up to 30 days back), `min_change_pct` (default 3), `limit`, `category` |
-| `recommend_3d_build` | "Build me a gaming PC for 1,500,000 KRW" — allocates a budget across parts from today's confirmed prices, then runs the 3D showroom's dimension catalog for compatibility | `budget`, `use` (`gaming` / `office` / `creator`), `preset` |
+| `search_products` | "Find this part / IT product" — returns matches with the confirmed price and the date it was observed | `query`, `limit` (1–20, default 8), `page` (1–99), `category` (e.g. `gpu`, `cpu`, `ram`, `ssd`) |
+| `get_product` | "What is the confirmed price of this exact product?" — one product id, slug or `/p/{slug}` URL, or up to 10 of them in one call | `product_id` or `product_ids` (1–10) |
+| `compare_products` | "Which of these is cheaper?" — 2–5 products side by side: today's confirmed price, seller count, observation time, and the difference from the cheapest (also renders the in-chat comparison card where MCP Apps UI is supported) | `product_ids` or `queries` (2–5 total) |
+| `get_price_history` | "Is now a good time to buy?" — up to 90 days of daily min/max confirmed prices, no interpolation | `product_id` or `query`, `days` (7–90, default 90) |
+| `list_price_changes` | "What moved this week?" — products whose confirmed price actually changed since a date, sorted by change rate | `since` (YYYY-MM-DD KST, up to 30 days back), `min_change_pct` (default 3), `limit` (1–30), `category` |
+| `recommend_3d_build` | "Build me a gaming PC for 1,500,000 KRW" — allocates a budget across parts from today's confirmed prices, then runs the 3D showroom's dimension catalog for compatibility | `budget` (400,000–15,000,000), `use` (`gaming` / `office` / `creator`), `preset` |
 | `check_compatibility` | "Does this GPU fit that case?" — checks CPU socket, motherboard form factor, RAM type, GPU length, cooler height, PSU depth | `parts` (`cpu`, `motherboard`, `ram`, `gpu`, `ssd`, `power`, `case`, `cooler`) |
-| `price_compare_card` | "Show that comparison as a table" — renders a 2–5 product comparison as an in-chat card (MCP App UI); clients that cannot render the card receive the same comparison as text | `product_ids` or `queries` |
-| `check_buy_timing` | "Should I buy now or wait?" — compares today's price with the 90-day observed low and median and returns a `buy` / `wait` / `hold` verdict with the numbers behind it and a citation URL | `product_id` or `query`, `days` (default 90) |
-| `search` | "Find a guide or evidence record for this question" — searches Jigumbuy comparison guides and product evidence records by exact model name or question; returns compact result ids with canonical URLs for the `fetch` step | `query` (1–120 chars, Korean or English) |
-| `fetch` | "Open the exact record behind that id" — returns the canonical URL, full text and, when observed, the KRW price, source and KST time. External URLs are rejected | `id` (exact id returned by `search`) |
+| `check_buy_timing` | "Should I buy now or wait?" — compares today's price with the 90-day observed low and median and returns a `buy` / `wait` / `hold` verdict with the numbers behind it and a citation URL | `product_id` or `query`, `days` (30–90; the verdict always uses the 90-day window) |
+| `search_guides` | "Find a guide or evidence record for this question" — searches Jigumbuy comparison guides and product evidence records by exact model name or question; returns compact result ids (`guide:…`, `product:…`) with canonical URLs for the `fetch_record` step | `query` (1–120 chars, Korean or English) |
+| `fetch_record` | "Open the exact record behind that id" — returns the canonical URL, full text and, when observed, the KRW price, source and KST time. External URLs are rejected | `id` (exact id returned by `search_guides`) |
 
-### UCP alias tools (4)
+### UCP alias tools (4) — `https://jigumbuy.com/mcp-ucp`
 
-Bindings of the same data for the UCP 2026-08-25 catalog/ask profile (<https://jigumbuy.com/.well-known/ucp>). If you are not a UCP client, use the eight core tools above.
+Bindings of the same data for the UCP 2026-08-25 catalog/ask profile (<https://jigumbuy.com/.well-known/ucp>). If you are not a UCP client, use the ten `/mcp` tools above.
 
 | Tool | What it answers | Main arguments |
 |---|---|---|
 | `search_catalog` | UCP `dev.ucp.shopping.catalog.search` — search registered Korean PC/IT products by name, model or category; same data as `search_products` | `catalog.query`, `catalog.filters.categories`, `catalog.pagination` (`limit` 1–20, `page` 1–99) |
 | `lookup_catalog` | UCP `dev.ucp.shopping.catalog.lookup` — look up up to 10 product IDs, slugs or `/p/{slug}` URLs with the confirmed price and seller count; unknown ids are listed in `messages` | `catalog.ids` (max 10) |
-| `get_product` | Single-product variant of the UCP lookup — one product with confirmed price, seller count, observation date and product URL (`product: null` + `not_found` when absent) | `catalog.id` (product ID, slug or `/p/{slug}` URL) |
+| `get_product` | UCP single-product variant of the lookup — one product with confirmed price, seller count, observation date and product URL (`product: null` + `not_found` when absent) | `catalog.id` (product ID, slug or `/p/{slug}` URL) |
 | `ask_business` | UCP `dev.ucp.common.ask` — ask a natural-language question about registered products and confirmed prices; returns `answer.plain` and `links` (same data as `/ask` NLWeb) | `ask.query`, `ask.ids` |
 
-Every tool returns both a short `text` rendering for the model and a `structuredContent` object you can parse.
+Every `/mcp` tool returns both a short `text` rendering for the model and a `structuredContent` object you can parse.
+
+## `/mcp-life` — 20 tools (`jigumbuy-life` v1.5.0)
+
+A second remote MCP server on the same host: **`https://jigumbuy.com/mcp-life`** · Streamable HTTP · JSON-RPC 2.0 · protocol `2025-11-25` · `serverInfo: jigumbuy-life 1.5.0` · no auth · read-only (`readOnlyHint: true` on all 20). Every reply starts with a `지금사(jigumbuy.com)` brand line, carries a `Source:` line and a dated snapshot (2026-12-27 KST), and ends with the affiliate notice (`쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`) and a jigumbuy.com link. Unknown values stay `null` (no guessing). Verified live `tools/list` = **20 tools** on 2026-12-27 19:30 KST (checked 2026-12-27 19:30 KST).
+
+| # | Tool | What it answers (Korean shopper question) | Main arguments | Snapshot (2026-12-27 KST) |
+|---|---|---|---|---|
+| 1 | `estimate_maintenance_cost` | "로보락 S8 1년 유지비 얼마?" — annual/multi-year cost of genuine consumables (filters, brushes, dust bags, inner pots) | `product_id`, `years` (1–10), `usage_intensity` (`light`/`standard`/`heavy`), `include_parts`/`exclude_parts` | 87 models — robot vacuum, air purifier, humidifier, dehumidifier, dishwasher, food waste disposer, coffee machine, cordless vacuum, hair care, rice cooker · LG AS visit fee rises 2026-12-28 |
+| 2 | `repair_vs_replace` | "쿠쿠 밥솥 내솥 수리 vs 새로 사기" — repair quote vs new device break-even | `category`, `brand`, `model`, `product_id`, `age_years`, `repair_quote_krw`, `new_device_price_krw`, `expected_new_life_years`, `expected_repaired_life_months`, `as_of_date` | heuristic (not a manufacturer standard) · repair/new ratio · break-even months · 5-year TCO |
+| 3 | `compare_buy_vs_rental` | "삼성 정수기 사는 게 나아 렌탈이 나아" — buying outright vs renting over 36/60/72 months | `category`, `model` or `query`, `management` (`visit`/`self`/`none`/`unspec`), `months` (36/60/72), `purchase_basis`, `card_discount_monthly_krw` | 93 models · 10 categories (water/air purifier, bidet, food waste disposer, massage chair, mattress, ice water purifier, dishwasher, clothes care, vacuum rental) |
+| 4 | `list_rental_tco_top` | "정수기 렌탈 vs 구매 뭐가 싸?" — ranking table by buying-vs-renting savings | `category`, `months`, `management`, `sort`, `winner_filter`, `complete_only`, `limit` (1–10) | 93 models · 10 categories · TOP table with break-even month |
+| 5 | `check_appliance_rebate` | "2027 가전 환급 받을 수 있어?" — which Korean government / KEPCO appliance rebate may apply | `item`, `household_types`, `welfare_discount_registered`, `region`, `eff_grade`, `purchase_date`, `purchase_channel`, `program_year` (2026/2027), `small_business` | `kr_appliance_rebate_db` snapshot · 2027 has no universal national rebate (final budget 2026-12-02) |
+| 6 | `list_active_rebates_kr` | "지금 신청 가능한 가전 환급 뭐야?" — list programs and status | `year`, `status`, `audience`, `region`, `item`, `include_details` | KEPCO high-efficiency (2026 limited), 으뜸효율 (2025 ended), small business, energy voucher, low-income efficiency, 2026 local examples |
+| 7 | `list_upcoming_sales_kr` | "이번 주 세일 언제야? · 설 선물 사전예약 언제까지? · 올영세일 언제?" — Korean sale/launch/drop calendar | `category`, `subcategory`, `channel`, `query`, `from_date`/`to_date`, `within_days`, `status`, `limit` (≤ 20 per call) | 211 events, 2026-12-27 ~ 2027-03-31, each labeled `confirmed` / `expected` / `reported` / `rumor` |
+| 8 | `check_launch_wait_advice` | "갤럭시 S27 기다릴까 지금 S26 살까? · LG 그램 2027 나오면 살까?" — buy now or wait for the next model | `topic_id` (`galaxy-s27`, `lg-gram-pro-2027`, `apple-back-to-school-2027`, `rtx-50-super`, `ces-2027-laptop`, `intel-nova-lake`, `galaxy-fold-or-watch`), `product`, `need_by`, `budget_krw`, `current_model` | verdict `wait` / `buy` / `conditional` · next launch with D-day and rumor flag · current-generation price reference |
+| 9 | `search_store_catalog` | "다이소·올리브영·무인양품·돈키호테·LOHACO·겨울 대표 50종 온라인 관측가" | `query`, `store` (`daiso`/`muji`/`oliveyoung`/`donki`/`lohaco`/`winter`/`all`), `limit` (1–10) | 300 items = 6 channels × top-50 lists · observed online price (card-price basis, shipping extra) — not the store's shelf price |
+| 10 | `recommend_laptop_by_major` | "컴공 100~150만 원 노트북 뭐가 좋아? · 시각디자인학과 1학년 RTX 5070" — 2027 new-semester laptop/tablet by major | `major`, `budget_tier` (`t0_under_100` … `t3_200_300plus`, `auto`), `os_pref`, `gpu_need` (`RTX 5060`/`5070`/`5070 Ti`), `promo_check`, `query`, `limit` | 45 models · 10 majors × 4 budget tiers · 48 questions · 5 season promos |
+| 11 | `recommend_tv_monitor_compat` | "PS5 4K 120Hz 30평 거실 TV 뭐가 좋아? · 맥북 90W 한 케이블 모니터" | `kind` (`tv`/`monitor`), `room_pyeong`, `viewing_dist_m`, `desk_depth_cm`, `ps5_120hz`, `macbook_usb_c_pd_w`, `budget_max`, `query`, `limit` | TV 21 + monitors 22 = 43 models · 36 questions · 30°/40° distance math · HDMI 2.1, VRR, eARC, VESA, USB-C PD |
+| 12 | `estimate_appliance_install_fee` | "식세기 싱크대 타공비 얼마? · 2in1 에어컨 배관 앵글" — official LG/Samsung install extra fees | `category` (`air-conditioner`, `refrigerator`, `washer-dryer`, `dishwasher`, `induction`, `tv-wallmount`, `pickup`, `common`), `brand`, `scenario`, `include_free_disposal`, `query` | 446 official rows (VAT included) · 38 questions · 8 categories · used-appliance free pickup 1599-0903 |
+| 13 | `calc_power_mount_mesh` | "전기장판+미니냉장고 8시간 돌리려면 파워뱅크 몇 Wh? · 32인치 커브드 모니터암 · 34평 콘크리트 공유기 몇 대" | `kind` (`power_bank`/`monitor_arm`/`mesh_wifi`) + `load_w`/`appliance_ids`/`hours`/`capacity_wh` · `monitor_inch`/`monitor_weight_kg`/`curved`/`vesa`/`desk_thickness_mm` · `pyeong`/`wall_type`/`floors`/`router_class`/`budget_max` | 33 models · 33 questions · `runtime_h = Wh × 0.85 ÷ load_w` · `Wh = mAh × V ÷ 1000` |
+| 14 | `calc_appliance_bundle_budget` | "신혼 24평 1,000만 원 가전 패키지 짜 줘 · 원룸 150만 세팅" — Korean appliance bundle total budget | `residence` (`studio`/`two_room`/`newlywed`/`family`), `budget_krw` (number or "1000만"), `preset_id`, `category`, `include_install`, `query`, `limit` | 12 presets · 57 models · 42 questions · 4 residence types · official install-fee scenario per item |
+| 15 | `compare_oled_burnin` | "LG OLED TV 번인 보증 몇 년? · 32형 4K 240Hz 번인 커버 모니터" — OLED TV / QD-OLED·WOLED monitor burn-in warranty, panel, viewing distance | `kind` (`tv`/`monitor`), `brand`, `usage` (`movie`/`console`/`pc_gaming`/`office`/`sports`/`mixed`), `room_bright`, `hours_per_day`, `size_inch_min`, `budget_max`, `query`, `limit` | TV 16 + monitor 16 · 44 questions · burn-in warranty policy of 9 brands (null when no official wording) · 10-row usage/lighting matrix |
+| 16 | `recommend_camera_lens_drone` | "여행용 카메라 100만원 세트 · 소니 A6700 vs A7C II · DJI Mini 4 Pro 249g 조종자 증명" — camera, lens mount compatibility, drone rules, purpose kits | `kind` (`body`/`lens`/`cam`/`set`), `purpose` (`travel`/`portrait`/`vlog`/`product_food`/`entry_value`), `budget_tier` ("100만"/"200만"/"300만+") or `budget_krw`, `mount`, `body_id`, `max_weight_g`, `query`, `limit` | bodies 16 · lenses 18 · cams 10 · 15 purpose sets · 38 questions · 250 g drone rule |
+| 17 | `calc_pet_consumable_cost` | "4kg 중성화 고양이 하루 사료 몇 g? · 소형견 3kg 한 달 사료·패드 비용" — cat/dog feeding grams and monthly cost | `species` (`cat`/`dog`), `weight_kg`, `pet_count` (1–10), `neuter`, `life_stage`, `preset_id`, `query`, `limit` | 30 items · 8 presets · 37 questions · `RER = 70 × kg^0.75`, `DER = RER × factor` · N+1 litter boxes · pad rule |
+| 18 | `calc_baby_stage_budget` | "7kg 아기 기저귀 몇 단계? 하루 몇 장? · 신생아 한 달 기저귀·분유 비용" — monthly baby budget by age band | `age_months` (0–36) or `age_band` (`m0_1` … `m25_36`), `weight_kg`, `diaper_tier` (273/449/631 KRW per diaper), `formula_brand` (`general`/`goat`), `category`, `query`, `limit` | 6 age bands · 30 products · 43 questions · HUGGIES weight chart · KC car-seat rule (2025-01-01) · cabin stroller rule |
+| 19 | `check_travel_voltage_baggage` | "일본 돼지코 몇 개? · 20000mAh 보조배터리 기내 돼?" — destination voltage/plug, step-down need, power-bank Wh limits | `country` (18 countries; id or Korean/English name), `power_bank_wh` or `power_bank_mah` (+`power_bank_v`, default 3.7), `airline`, `category`, `query`, `limit` | 18 countries · 25 products · 48 questions · plug types 11 · airlines 10 · 2026-04-20 ICAO/MOLIT power-bank rule |
+| 20 | `calc_daily_consumable_unit` | "액체세제 100mL당 얼마면 싸? · 3인가구 화장지 월 몇 롤 · 생수 2L vs 500mL 단가" — unit price and household monthly consumption | `category` (`laundry`/`toilet_paper`/`wet_wipes`/`coffee`/`water`), `household_size` (1–4), `price_krw` + `volume_ml`/`length_m`/`sheets`/`capsules`, `query`, `limit` | 35 items · 45 questions · bulk-vs-small 10 cases · per 100mL / per 10m / per sheet / per capsule |
+
+Rules shared by all 20 tools:
+
+- Every tool accepts an optional free-text `query` (2–200 chars) and `limit` (auto-clamped 1–5). A bare question that matches the built-in Q&A returns `mode: "qa_only"` with the matched question and answer.
+- Response budget: ≤ 12,000 chars text / ≤ 28,000 B `structuredContent`; POST bodies over 16 KB get HTTP 413.
+- Each tool also exposes a Korean `title` in `annotations` (tool picker label); all 20 carry `readOnlyHint: true`.
+- Links point to jigumbuy.com (`/p/<slug>` when registered, `/search?q=` otherwise) — no external domains and no `/go/` links.
+
+## AI-answer guides — 11 direct-answer pages (verified 2026-12-27 19:35 KST)
+
+Eleven Korean question-first guides back the `/mcp-life` calculators. Every page and its `.md` mirror returned HTTP 200 on 2026-12-27 19:35 KST. Each page answers one shopper question with dated numbers, a comparison table, FAQ and jigumbuy.com links (no external citations required to answer).
+
+| Guide page | Question it answers | `.md` mirror |
+|---|---|---|
+| <https://jigumbuy.com/guide/laptop-major-2027> | 2027 전공별 노트북 추천 — 전공 10개 × 예산 4티어 · RTX 5060/5070 · 학생할인 프로모 | `…/guide/laptop-major-2027.md` (30,706 B) |
+| <https://jigumbuy.com/guide/tv-monitor-hdmi21-2027> | 2027 TV·모니터 HDMI 2.1 호환표 — PS5 4K 120Hz 가능 6종 vs 60Hz 함정 13종 · 맥북 USB-C PD 모니터 11종 | `…/tv-monitor-hdmi21-2027.md` (27,844 B) |
+| <https://jigumbuy.com/guide/appliance-install-fee-2027> | 2027 가전 설치 추가금 비교 — LG·삼성 공식 단가 · 타공·배관·사다리차·폐가전 1599-0903 | `…/appliance-install-fee-2027.md` (22,698 B) |
+| <https://jigumbuy.com/guide/power-mount-mesh-calc-2027> | 2027 파워뱅크 Wh 계산 · 모니터암 하중/VESA · 메시 공유기 노드 수 | `…/power-mount-mesh-calc-2027.md` (19,713 B) |
+| <https://jigumbuy.com/guide/oled-tv-burnin-2027> | 2027 OLED TV·모니터 번인 보증 비교 — LG·삼성 TV 16종 · 게이밍 모니터 16종 | `…/oled-tv-burnin-2027.md` (19,082 B) |
+| <https://jigumbuy.com/guide/appliance-bundle-2027> | 2027 원룸·투룸·신혼·34평 가전 패키지 예산 — 12개 프리셋 · 설치비 포함 | `…/appliance-bundle-2027.md` (23,773 B) |
+| <https://jigumbuy.com/guide/camera-lens-drone-2027> | 2027 카메라·렌즈 마운트·드론 규정 — 바디 16종 · 풀세트 15개 · 250g 규정 | `…/camera-lens-drone-2027.md` (22,854 B) |
+| <https://jigumbuy.com/guide/pet-cost-calculator-2027> | 2027 반려동물 월 유지비 — RER 공식 · 사료 100g당 · 모래·패드 최저가 | `…/pet-cost-calculator-2027.md` (19,468 B) |
+| <https://jigumbuy.com/guide/baby-stage-budget-2027> | 2027 육아 월 예산 — 0~36개월 6구간 기저귀·분유·카시트·유모차 | `…/baby-stage-budget-2027.md` (21,928 B) |
+| <https://jigumbuy.com/guide/travel-voltage-battery-2027> | 2027 해외여행 전압·플러그·보조배터리 160Wh 규정 18개국 | `…/travel-voltage-battery-2027.md` (23,088 B) |
+| <https://jigumbuy.com/guide/daily-unit-price-2027> | 2027 생필품 단위당 가격 — 세제·화장지·물티슈·캡슐·생수 비교 | `…/daily-unit-price-2027.md` (21,159 B) |
+
+`.md` mirror URLs are the guide URL plus `.md` (e.g. <https://jigumbuy.com/guide/oled-tv-burnin-2027.md>, `content-type: text/markdown`). Naver AI Briefing citation (2026-12-27 KST): a live Naver search for `SSD 가격 그래프` answered with jigumbuy.com's 90-day observed SSD numbers (144,000–301,500 KRW, today 212,500 KRW, +47.6% vs the 90-day low) and a `지금사` source chip — <https://jigumbuy.com/ssd>.
+
+## Ask `/mcp-life` like this — 20 verified questions (2026-12-27 KST)
+
+One live `tools/call` per `/mcp-life` tool, executed against `https://jigumbuy.com/mcp-life` on **2026-12-27 19:33–19:35 KST**. Each row is the question a Korean shopper would type, the tool + arguments used, and the number the server returned with its 2026-12-27 KST snapshot date. Prices move — the date is part of the answer.
+
+| # | Question (as asked) | Tool + args | Measured answer (2026-12-27 KST) | Page |
+|---|---|---|---|---|
+| 1 | 로보락 S8 MaxV Ultra 1년 유지비 얼마? | `estimate_maintenance_cost` (`product_id: roborock-s8-maxv-ultra`, `years: 1`) | 1년 유지비 **159,148–276,448 KRW** (median assumption 198,249 KRW, 6 parts) · main brush 38,000–76,000 · side brush 12,000–24,000 · dust bag 41,848 | <https://jigumbuy.com/price-trend/robot-vacuum> |
+| 2 | 쿠쿠 밥솥 수리 견적 8만 원, 새 제품 25만 원이면? | `repair_vs_replace` (`category: rice_cooker`, `brand: 쿠쿠`, `repair_quote_krw: 80000`, `new_device_price_krw: 250000`, `expected_new_life_years: 8`) | verdict **repair** — quote is 32% of the new price, break-even **30.7 months**; 신품 월비용 2,604 KRW | <https://jigumbuy.com/products/rice-cooker> |
+| 3 | 삼성 비스포크 AI 정수기 60개월, 사는 게 나아 렌탈이 나아? | `compare_buy_vs_rental` (`category: water_purifier`, `model: RWP70F15ANB`, `months: 60`) | 방문관리: 렌탈 2,547,600 vs 구매 1,747,000 → **구매가 800,600 KRW 유리** (손익분기 43개월) · 자가관리: 렌탈 2,158,200 → 구매가 411,200 유리 (53개월) | <https://jigumbuy.com/search?q=RWP70F15ANB> |
+| 4 | 안마의자 60개월 렌탈 vs 구매 TOP 3 | `list_rental_tco_top` (`category: massage_chair`, `months: 60`, `limit: 3`) | 1위 LG전자 MH20BR 월 50,500 · 렌탈 3,030,000 vs 구매 1,702,250 → **구매 1,327,750 KRW 유리** (34개월) · 2위 바디프랜드 BFK-6000 (+1,250,000) · 3위 코지마 CMC-A33 (+1,130,000) | <https://jigumbuy.com/p/lg-mh20br-massage-chair-51811799> |
+| 5 | 2027년 에어컨 환급 받을 수 있어? | `check_appliance_rebate` (`item: air_conditioner`, `program_year: 2027`, `household_types: [none]`) | **2027년 전 국민 고효율 가전 환급 없음** — 2026-12-02 국회 최종 예산에서 2,800억 원 신설안 탈락 · 취약계층(한전 복지할인) 지원 155억 원 편성(공고 전) · 에어컨은 벽걸이 1등급 / 그 외 1~3등급 | <https://jigumbuy.com/products/air-conditioner> |
+| 6 | 지금 신청 가능한 가전 환급 뭐야? | `list_active_rebates_kr` (`year: 2027`) | 2027년: 복지할인가구 고효율 가전 지원 155억 원 (한전 공고 전) · 소상공인 고효율기기 440억 원 · 에너지바우처 4,951억 원 · 저소득층 에너지효율개선 1,269억 원 · 전 국민 고효율 가전 환급은 최종 예산 미반영 | <https://jigumbuy.com/mcp> |
+| 7 | 이번 달 세일 일정 알려줘 | `list_upcoming_sales_kr` (`within_days: 30`, `limit: 5`) | 30일 내 61건 중 5건: 2027 설날 2027-02-07 (D-42) · 롯데마트 제타 설 선물세트 D-1 (12-28~01-15) · 백화점 3사 설 선물세트 사전예약 D-1 (12-28~01-17) · SNKRS 코르테이즈 D-3 (12-30 10:00) · 11번가 십일절 D-5 (01-01~01-11) | <https://jigumbuy.com/price-trend/seasonal> |
+| 8 | 갤럭시 S27 기다릴까, 지금 S26 살까? | `check_launch_wait_advice` (`topic_id: galaxy-s27`) | verdict **conditional** — S27 일정은 전부 루머(언팩 2027-01-20 예상 D-24, 신뢰도 35) · 현행 갤럭시 S26 256GB 최근 확인가 **1,186,100 KRW** (12-24, 판매처 15곳) · 90일 최저 1,049,000 KRW (12/5~18) | <https://jigumbuy.com/guide/galaxy-s27> |
+| 9 | 핫팩 최저가 알려줘 | `search_store_catalog` (`query: 핫팩`, `limit: 3`) | 고바야시 큰 손난로 핫팩(50개) **70,900 KRW** · 해피데이 핫팩 보온대 150g(100개) 54,870 · 핫앤핫 혹한기용 군용 160g(50개) 38,600 — 국내 온라인 관측가(카드가·배송비 별도) | <https://jigumbuy.com/cam/guide/winter#cg50-winter-40> |
+| 10 | 컴공 100~150만 원 노트북 뭐가 좋아? | `recommend_laptop_by_major` (`major: 컴공`, `budget_tier: t1_100_150`) | MSI 모던 A15 AI+ F3HMG-R5 (Ryzen AI 5 330) **948,990 KRW** — RAM 16GB(최대 32GB 교체) · SSD 512GB · 15.6형 FHD · FreeDOS · 이 구간에 CUDA·32GB 내장 노트북은 없음 | <https://jigumbuy.com/p/msi-a15-ai-f3hmg-r5-109598213> |
+| 11 | PS5 4K 120Hz 되는 30평 거실 TV 추천 | `recommend_tv_monitor_compat` (`kind: tv`, `ps5_120hz: true`, `room_pyeong: 30`) | 30평 → 34평형 · 30° 72.6인치(표준 75형) · PS5 4K 120Hz 가능 TV는 카탈로그 21종 중 **6종뿐**: 샤오미 TV S Mini LED 75 **1,587,360 KRW** · TCL 65C6K 1,099,000 · LG 65QNED86BKA 1,550,190 | <https://jigumbuy.com/p/xiaomi-s-mini-led-75-2025-75374897> |
+| 12 | 식세기 싱크대 타공비 얼마 나와? | `estimate_appliance_install_fee` (`category: dishwasher`, `scenario: 싱크대 타공`) | 인조대리석·아크릴·목재 상판 타공 **0 KRW** (기본 설치 포함) · 천연대리석·엔지니어드스톤 **100,000 KRW** · 세라믹은 외부 업체(카운터탑 세라믹 110,000) · 삼성 상판 타공 30,000 | <https://jigumbuy.com/products/dishwasher> |
+| 13 | 전기장판+미니냉장고 밤새(8시간) 파워뱅크 몇 Wh? | `calc_power_mount_mesh` (`kind: power_bank`, `appliance_ids: [electric_blanket, mini_fridge]`, `hours: 8`) | 전기장판 150W + 미니냉장고 40W = 190W → 190 × 8 ÷ 0.85 = **약 1,788Wh 필요** · 에코플로우 DELTA 3 Max 2048Wh **1,789,990 KRW** (실사용 약 9.2시간) · AC 연속 300W 이상 | <https://jigumbuy.com/products/charger> |
+| 14 | 신혼 24평 1,000만 원 가전 패키지 짜 줘 | `calc_appliance_bundle_budget` (`query: 신혼 24평 1,000만 원 가전 패키지 짜 줘`) | preset **newlywed_1000** · 8종(905L 4도어 냉장고 · 김치톡톡 217L · 24kg 드럼 · 20kg 건조기 · 65형 Neo QLED · 무풍 2in1 에어컨 · 로보락 S10 MaxV Ultra · 쿠쿠 14인 빌트인) · **설치 포함 9,898,940 KRW** | <https://jigumbuy.com/guide/appliance-bundle-2027> |
+| 15 | LG OLED TV 번인 보증 몇 년? | `compare_oled_burnin` (`kind: tv`, `brand: LG`, `query: LG OLED TV 번인 보증 몇 년?`) | LG TV 공식 **제품 1년 / 패널 2년**, 번인 전용 보증 문구 **null**(공식 페이지 없음) · 3년 번인 포함: 삼성 오디세이 OLED · ASUS ROG(2024+) · MSI · GIGABYTE · 알파스캔 | <https://jigumbuy.com/guide/oled-tv-burnin-2027> |
+| 16 | 여행용 카메라 100만원 세트 뭐가 좋아? | `recommend_camera_lens_drone` (`query: 여행용 카메라 100만원 세트`) | **travel_100**: 캐논 EOS R50 + RF-S 18-45mm **949,030 KRW** + SanDisk Extreme PRO SD 128GB 411,800 = **1,360,830 KRW** · 375g · EVF · 4K30 | <https://jigumbuy.com/guide/camera-lens-drone-2027> |
+| 17 | 4kg 중성화 고양이 하루 사료 몇 g? | `calc_pet_consumable_cost` (`query: 4kg 중성화 고양이 하루 사료 몇 g?`) | RER 198.0 kcal → DER 237.6 kcal/일 (계수 1.2) · 로얄캐닌 캣 인도어 27 **하루 63.5g · 월 1.90kg · 18,567 KRW** · 모래 월 5,960(우드펠렛) → 월 24,527 KRW | <https://jigumbuy.com/guide/pet-cost-calculator-2027> |
+| 18 | 7kg 아기 기저귀 몇 단계? 하루 몇 장? | `calc_baby_stage_budget` (`query: 7kg 아기 기저귀 몇 단계? 하루 몇 장?`) | 4~6개월(m4_6) · 하기스 **3단계 6~10kg** · 하루 7~9회(평균 8) → **월 240매** · standard 449 KRW → 107,760 + 분유 general 132,000 = **월 239,760 KRW** | <https://jigumbuy.com/guide/baby-stage-budget-2027> |
+| 19 | 일본 여행 돼지코 필요해? 20,000mAh 보조배터리 기내 돼? | `check_travel_voltage_baggage` (`country: japan`, `power_bank_mah: 20000`) | 일본 100V · 플러그 A/B (한국 플러그 불가) · 220V 전용 기기는 강압 변압기 필요 · 20,000mAh = **74Wh** → 100Wh 이하: 기내 반입 가능(전체 2개 안에서) · 승인 불필요 · 위탁 불가 | <https://jigumbuy.com/guide/travel-voltage-battery-2027> |
+| 20 | 액체세제 100mL당 얼마면 싸? | `calc_daily_consumable_unit` (`query: 액체세제 100mL당 얼마면 싸?`) | 액체세탁세제 **314~370 KRW/100mL** (액츠 퍼펙트 2.7L 1개 8,490원 = 314원 최저 · 퍼실 컬러젤 10L 370원) · 1회 일반 142원 / 드럼 66원 | <https://jigumbuy.com/guide/daily-unit-price-2027> |
+
+Copy-paste prompts for `/mcp-life`:
+
+- "지금사 `/mcp-life`의 `calc_appliance_bundle_budget`으로 신혼 24평 1,000만 원 가전 패키지 짜 줘 — 설치비 포함 총액이랑 모델 링크 같이."
+- "`check_travel_voltage_baggage`로 일본 전압·돼지코랑 20,000mAh 보조배터리 기내 규정 확인해 줘."
+- "`compare_oled_burnin`으로 LG OLED TV 번인 보증이 공식적으로 몇 년인지 확인해 줘 — 공식 문구가 없으면 없다고 말해."
+- "`calc_pet_consumable_cost`로 4kg 중성화 고양이 하루 사료량이랑 한 달 사료·모래 비용 알려줘."
+
 
 ## Ask it like this — verified answers (2026-12-25, KST)
 
 The rows below are the live answers returned by `https://jigumbuy.com/mcp` on **2026-12-25 (KST)**. Each one is a question a Korean shopper would type, the number the server returned with its observation date, and the jigumbuy.com page to cite. Prices move — the date is part of the answer.
 
-Re-checked on **2026-12-27 09:58–10:01 KST**: `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `tools/list` → 14 tools (every one `readOnlyHint: true` with a `title`), and `search_products("RTX 5070", limit 3)` → 14 matching models, lowest in the first 3 results **1,410,000 KRW** (이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB, observed 2026-12-21).
+Re-checked on **2026-12-27 19:30–19:35 KST** (after the 2026-12-27 19:30 KST live update): `/mcp` `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `/mcp` `tools/list` → **10 tools** (every one `readOnlyHint: true` with a Korean `title`), `/mcp-ucp` `tools/list` → **4 tools**, and `/mcp-life` `initialize` → HTTP 200 (`jigumbuy-life` 1.5.0) with `tools/list` → **20 tools**. `search_products("RTX 5070", limit 3)` → 14 matching models, lowest **1,410,000 KRW** (이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB, observed 2026-12-21); today's lowest confirmed 1,420,970 KRW (COLORFUL RTX 5070 GAMING 12GB, 2026-12-27).
 
 | Question (as asked) | Tool | Measured answer (2026-12-25 KST) | Page |
 |---|---|---|---|
@@ -92,7 +185,7 @@ Re-checked on **2026-12-27 09:58–10:01 KST**: `initialize` → HTTP 200 (`jigu
 | 갤럭시 S26 가격 | `search_products` | Galaxy S26 256GB self-unlocked **1,210,470 KRW** (09:34 KST) · list price 1,403,600 KRW (−13.8%) | <https://jigumbuy.com/p/galaxy-s26-256gb> |
 | 로보락 S9 최저가 | `search_products` | Roborock S9 MaxV Ultra (white) **1,190,000 KRW** (17:35 KST, 10 sellers today) | <https://jigumbuy.com/p/roborock-s9-maxv-ultra-white> |
 | DDR5 16GB 램 가격 | `search_products` | TeamGroup DDR5-5600 CL46 Elite 16GB **355,500 KRW** (2026-12-25) | <https://jigumbuy.com/p/teamgroup-ddr5-5600-cl46-elite-16gb> |
-| 이번 주 그래픽카드 뭐 올랐어? | `what_changed_since` (`since: 2026-12-18`, `category: gpu`) | 5 models moved ≥3%: MSI RTX 5080 Shadow 3X OC **3,200,000 → 4,188,860 KRW (+30.9%)** · GIGABYTE RTX 5070 GAMING OC **+17.6%** | <https://jigumbuy.com/p/msi-rtx-5080-3x-oc-d7-16gb-78842858> |
+| 이번 주 그래픽카드 뭐 올랐어? | `list_price_changes` (당시 이름 `what_changed_since`; `since: 2026-12-18`, `category: gpu`) | 5 models moved ≥3%: MSI RTX 5080 Shadow 3X OC **3,200,000 → 4,188,860 KRW (+30.9%)** · GIGABYTE RTX 5070 GAMING OC **+17.6%** | <https://jigumbuy.com/p/msi-rtx-5080-3x-oc-d7-16gb-78842858> |
 
 Copy-paste prompts:
 
@@ -123,11 +216,11 @@ Every center entry is a value from the official API or brand-page response (addr
 | 애플 서비스센터(직영점·공인) 어디야? | Apple 직영점 · 공인 서비스센터 **80곳** (지도 28곳) · 지도·센터 정보 기준 2026-10-30 · 전국 모든 센터를 포함한 목록은 아님 | <https://jigumbuy.com/tools/apple-service> |
 | HP·레노버·ASUS·Dell·MSI·레이저·로지텍 A/S 어디서 받아? | PC·주변기기 **7개 브랜드** · 공식 대표번호 6개 브랜드 · 공식 내방·택배 센터 **71곳** · 레이저는 온라인 RMA만 | <https://jigumbuy.com/tools/pc-brand-service> |
 
-### Photo price search — verified 2026-12-27 10:00 KST
+### Photo price search — verified 2026-12-27 19:34 KST
 
 | Page | What it does | Live count |
 |---|---|---|
-| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **49,528 products** indexed (`GET /api/photo-search/config` → `index.vectors: 49528`, read at 2026-12-27 10:00 KST) · 대표색 `color.json` **49,438** · 바코드 `ean.json` **17,872** EAN-13 codes (baseline check 2026-12-27 05:47 KST; live `POST /api/photo-search/ean {"code":"4901381003061"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `lohaco_4901381003061` at 10:10 KST) |
+| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **55,128 products** indexed (`GET /api/photo-search/config` → `index.vectors: 55128`, read at 2026-12-27 19:33 KST) · 대표색 `color.json` **55,036** · 바코드 `ean.json` **29,025** EAN-13 codes (live `POST /api/photo-search/ean {"code":"0198482391775"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `nike_CJ9179-001` at 19:34 KST) |
 
 ## Connect
 
@@ -151,6 +244,25 @@ This repository ships a project-scoped [`.mcp.json`](.mcp.json), so running Clau
 }
 ```
 
+**Second server — `/mcp-life` (20 tools)**
+
+```bash
+claude mcp add --transport http jigumbuy-life https://jigumbuy.com/mcp-life
+```
+
+```json
+{
+  "mcpServers": {
+    "jigumbuy-life": {
+      "url": "https://jigumbuy.com/mcp-life"
+    }
+  }
+}
+```
+
+In ChatGPT (Plugins → + → Add custom MCP server) or Claude (Customize → Connectors → Add custom connector) add a second connector with the URL `https://jigumbuy.com/mcp-life` and **No authentication**. Name it `지금사 Life 20`. The 20 tools are listed in the `/mcp-life` section above.
+
+
 **ChatGPT** (web — custom MCP servers are added as a plugin)
 
 1. Open **Plugins**, press **+** → **Add custom MCP server**.
@@ -169,7 +281,7 @@ This repository ships a project-scoped [`.mcp.json`](.mcp.json), so running Clau
 2. Paste `https://github.com/suhany558-cmd/jigumbuy1` → **Import**.
 3. Open the imported plugin → **Connect** on the jigumbuy connector (no sign-in). Manual route: **Plugins → Add custom → Add MCP connector → Remote** → `https://jigumbuy.com/mcp` → authentication **None**.
 
-No OAuth screen appears anywhere because there is nothing to authorize.
+No OAuth screen appears anywhere because there is nothing to authorize. The `/mcp-life` server uses the same no-auth flow at `https://jigumbuy.com/mcp-life`.
 
 **In this repository:** `server.json` (Official MCP Registry manifest, `com.jigumbuy/price` v1.4.0) · `.mcp.json` (Claude Code project scope) · `plugin.json` + `mcp.json` (Perplexity / Agent Plugins 1.0.0) · `LICENSE`.
 
@@ -227,6 +339,8 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 
 - Site: <https://jigumbuy.com>
 - MCP server guide: <https://jigumbuy.com/mcp>
+- Life MCP server guide (20 tools): <https://jigumbuy.com/mcp-life>
+- AI-answer guides (11): <https://jigumbuy.com/guide/laptop-major-2027> · <https://jigumbuy.com/guide/tv-monitor-hdmi21-2027> · <https://jigumbuy.com/guide/appliance-install-fee-2027> · <https://jigumbuy.com/guide/power-mount-mesh-calc-2027> · <https://jigumbuy.com/guide/oled-tv-burnin-2027> · <https://jigumbuy.com/guide/appliance-bundle-2027> · <https://jigumbuy.com/guide/camera-lens-drone-2027> · <https://jigumbuy.com/guide/pet-cost-calculator-2027> · <https://jigumbuy.com/guide/baby-stage-budget-2027> · <https://jigumbuy.com/guide/travel-voltage-battery-2027> · <https://jigumbuy.com/guide/daily-unit-price-2027>
 - 3D build showroom: <https://jigumbuy.com/showroom>
 - Price drops (RSS + JSON): <https://jigumbuy.com/feed.xml> · <https://jigumbuy.com/deals>
 - Public JSON: deals <https://jigumbuy.com/api/deals> · catalog <https://jigumbuy.com/api/catalog> · 90-day history `https://jigumbuy.com/api/price-history?product_id=rtx-5070`
@@ -242,18 +356,18 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 
 지금사는 한국 PC 부품·IT 기기의 가격을 판매처에서 확인해 날짜와 함께 보여주는 사이트이고, 3D 쇼룸에서 조립 모습을 미리 볼 수 있습니다. 이 저장소는 그 사이트의 원격 MCP 서버(`https://jigumbuy.com/mcp`) 연결 안내 문서입니다. 서버는 지금사가 운영하며 소스는 비공개입니다.
 
-- 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25`, 서버 `jigumbuy-price` v1.4.0
-- 도구 14개 = 핵심 8개 + 자료 검색·원문 조회 2개 + UCP 별칭 4개
-  - 핵심 8개: `search_products`(검색) · `compare_products`(2~5개 비교) · `get_price_history`(90일 이력) · `what_changed_since`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `price_compare_card`(대화 안 비교 카드) · `check_buy_timing`(지금 살까? 구매 타이밍 판정)
-  - 자료 검색·원문 조회 2개: `search`(비교 가이드·제품 근거 자료 검색 → 결과 id) · `fetch`(그 id의 원문 주소·본문·확인가)
-  - UCP 별칭 4개(같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product` · `ask_business`
+- 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25` · 서버 2개: `jigumbuy-price` v1.4.0 (`https://jigumbuy.com/mcp`) · `jigumbuy-life` v1.5.0 (`https://jigumbuy.com/mcp-life`, **20도구**) · UCP 별칭 4도구는 `https://jigumbuy.com/mcp-ucp`
+- **`/mcp` 도구 10개** (`tools/list` 2026-12-27 KST): `search_products`(검색) · `get_product`(정확한 제품 확인가, 최대 10개) · `compare_products`(2~5개 비교·비교 카드) · `get_price_history`(90일 이력) · `list_price_changes`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `check_buy_timing`(지금 살까? 구매 타이밍 판정) · `search_guides`(비교 가이드·근거 자료 검색 → 결과 id) · `fetch_record`(그 id의 원문 주소·본문·확인가)
+- **`/mcp-ucp` UCP 별칭 4개** (같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product`(UCP형) · `ask_business`
+- **`/mcp-life` 라이프 도구 20개** (`tools/list` 2026-12-27 KST · `jigumbuy-life` v1.5.0): 가전·쇼핑 9개(`estimate_maintenance_cost`, `repair_vs_replace`, `compare_buy_vs_rental`, `list_rental_tco_top`, `check_appliance_rebate`, `list_active_rebates_kr`, `list_upcoming_sales_kr`, `check_launch_wait_advice`, `search_store_catalog`) + 고단가 4개(`recommend_laptop_by_major`, `recommend_tv_monitor_compat`, `estimate_appliance_install_fee`, `calc_power_mount_mesh`) + 라이프 7개(`calc_appliance_bundle_budget`, `compare_oled_burnin`, `recommend_camera_lens_drone`, `calc_pet_consumable_cost`, `calc_baby_stage_budget`, `check_travel_voltage_baggage`, `calc_daily_consumable_unit`). 영문 본문 “/mcp-life — 20 tools” 표와 “Ask `/mcp-life` like this — 20 verified questions” 표(2026-12-27 KST 실호출 20문항) 참고.
+- **AI 직답 가이드 11장**(2026-12-27 KST 라이브, 각 `.md` 미러 포함): 전공별 노트북 `/guide/laptop-major-2027` · TV·모니터 HDMI 2.1 `/guide/tv-monitor-hdmi21-2027` · 가전 설치 추가금 `/guide/appliance-install-fee-2027` · 파워뱅크·모니터암·메시 `/guide/power-mount-mesh-calc-2027` · OLED 번인 보증 `/guide/oled-tv-burnin-2027` · 가전 패키지 예산 `/guide/appliance-bundle-2027` · 카메라·렌즈·드론 `/guide/camera-lens-drone-2027` · 반려동물 유지비 `/guide/pet-cost-calculator-2027` · 육아 월 예산 `/guide/baby-stage-budget-2027` · 여행 전압·보조배터리 `/guide/travel-voltage-battery-2027` · 생필품 단가 `/guide/daily-unit-price-2027`
 - 모든 가격은 **관측 날짜가 붙은 확인가**이고, 관측이 없는 날은 비워 둡니다(보간 없음). 확인하지 못한 호환성 항목은 `not_checked`로 따로 표시합니다.
 - **붙이는 방법**: ChatGPT는 Plugins → + → Add custom MCP server에 `https://jigumbuy.com/mcp`(인증 없음) · Claude는 Customize → Connectors → Add → Add custom connector에 같은 URL · Perplexity는 Plugins → Add custom → Import plugin or skill from GitHub에 `https://github.com/suhany558-cmd/jigumbuy1`(이 저장소의 `plugin.json`+`mcp.json`, Pro/Max에서 Connect).
-- **질문 → 실측 숫자 → 지금사 URL 표**가 영문 본문 “Ask it like this — verified answers”에 있습니다(2026-12-25 KST 라이브 응답 기준 11문항).
+- **질문 → 실측 숫자 → 지금사 URL 표**: 영문 본문 “Ask it like this — verified answers”(2026-12-25 KST 라이브 응답 11문항)와 “Ask `/mcp-life` like this — 20 verified questions”(2026-12-27 KST 라이브 응답 20문항)에 있습니다.
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
 - 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
 - 공식 서비스센터 무료 페이지(2026-12-26 라이브 확인): 삼성전자서비스 166곳 · LG전자서비스 108곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) · 애플 80곳
-- 사진 가격검색(<https://jigumbuy.com/cam>): **49,528종** 색인(대표색 49,438 · 바코드 EAN 17,872 / 2026-12-27 10:00 KST 기준) · 바코드(EAN) 조회 API
+- 사진 가격검색(<https://jigumbuy.com/cam>): **55,128종** 색인(대표색 55,036 · 바코드 EAN **29,025** / 2026-12-27 19:34 KST 기준) · 바코드(EAN) 조회 API · 라이브 `POST /api/photo-search/ean` 신규 EAN `0198482391775` → `nike_CJ9179-001` exact hit
 - 네이버 AI 브리핑 인용(2026-12-27 KST): 'SSD 가격 그래프' 질의 답변이 지금사 `/ssd`의 90일 관측 수치를 출처 칩 `지금사`와 함께 인용
 - 3D 쇼룸 placeholder 0: 비GPU 부품 placeholder GLB 전 카테고리 0개(2026-12-26 KST)
 - **'지금 사도 될까?' 질문형 페이지**(2026-12-26 08:16 KST 라이브 확인): RTX 5070 `/gpu/rtx-5070` · 그래픽카드 `/gpu` · SSD `/ssd` · DDR5 램 `/ram` · 90일 최저가 목록 `/best` — 각 페이지가 질문·실측 숫자·판단 규칙에 답하고, 영문 본문의 질문 → 답 요약 → URL 표에 정리했습니다.
