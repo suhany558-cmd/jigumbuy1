@@ -80,7 +80,7 @@ Every `/mcp` tool returns both a short `text` rendering for the model and a `str
 
 ## `/mcp-life` — 20 tools (`jigumbuy-life` v1.5.0)
 
-A second remote MCP server on the same host: **`https://jigumbuy.com/mcp-life`** · Streamable HTTP · JSON-RPC 2.0 · protocol `2025-11-25` · `serverInfo: jigumbuy-life 1.5.0` · no auth · read-only (`readOnlyHint: true` on all 20). Every reply starts with a `지금사(jigumbuy.com)` brand line, carries a `Source:` line and a dated snapshot (2026-12-27 KST), and ends with the affiliate notice (`쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`) and a jigumbuy.com link. Unknown values stay `null` (no guessing). Verified live `tools/list` = **20 tools** on 2026-12-27 19:30 KST (checked 2026-12-27 19:30 KST).
+A second remote MCP server on the same host: **`https://jigumbuy.com/mcp-life`** · Streamable HTTP · JSON-RPC 2.0 · protocol `2025-11-25` · `serverInfo: jigumbuy-life 1.5.0` · no auth · read-only (`readOnlyHint: true` on all 20). All 20 replies carry a `Source:` line, a dated 2026-12-27 KST snapshot and a jigumbuy.com link; tools 10–20 start with a `지금사(jigumbuy.com)` brand line and end with the affiliate notice (`쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`), while tools 1–9 open with the `Source:` line. Unknown values stay `null` (no guessing). Verified live `tools/list` = **20 tools** on 2026-12-27 19:30 KST (checked 2026-12-27 19:30 KST).
 
 | # | Tool | What it answers (Korean shopper question) | Main arguments | Snapshot (2026-12-27 KST) |
 |---|---|---|---|---|
@@ -107,9 +107,9 @@ A second remote MCP server on the same host: **`https://jigumbuy.com/mcp-life`**
 
 Rules shared by all 20 tools:
 
-- Every tool accepts an optional free-text `query` (2–200 chars) and `limit` (auto-clamped 1–5). A bare question that matches the built-in Q&A returns `mode: "qa_only"` with the matched question and answer.
-- Response budget: ≤ 12,000 chars text / ≤ 28,000 B `structuredContent`; POST bodies over 16 KB get HTTP 413.
-- Each tool also exposes a Korean `title` in `annotations` (tool picker label); all 20 carry `readOnlyHint: true`.
+- The seven life tools (14–20) accept an optional free-text `query` (2–200 chars) and `limit` (auto-clamped 1–5); a bare question that matches the built-in Q&A returns `mode: "qa_only"` with the matched question and answer. Several earlier tools also take `query` and/or `limit` — see each `inputSchema`.
+- The seven life tools cap replies at ≤ 12,000 chars text / ≤ 28,000 B `structuredContent`; JSON-RPC bodies over 16 KB return HTTP 413.
+- Each tool exposes a Korean `title` in `annotations` (tool picker label); all 20 carry `readOnlyHint: true` (with `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`).
 - Links point to jigumbuy.com (`/p/<slug>` when registered, `/search?q=` otherwise) — no external domains and no `/go/` links.
 
 ## AI-answer guides — 11 direct-answer pages (verified 2026-12-27 19:35 KST)
