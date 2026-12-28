@@ -16,15 +16,16 @@
 - **실측 시세**: 판매처에서 확인한 배송비 포함 확인가를 관측일(KST)과 함께 돌려줍니다. 가격은 원(KRW) 기준이며 쿠폰·카드·재고에 따라 결제 금액은 달라질 수 있습니다.
 - **`/mcp` 가격 서버 도구 10개** (라이브 `tools/list` 2026-12-28 KST 기준 · `jigumbuy-price` v1.4.0): 제품 검색 `search_products`, 제품 조회 `get_product`, 2~5개 가격 비교 `compare_products`, 90일 가격 이력 `get_price_history`, 기간별 가격 변동 `list_price_changes`, 예산·용도별 3D PC 조립 견적 `recommend_3d_build`, 부품 호환성 검사 `check_compatibility`, 구매 타이밍 판정 `check_buy_timing`, 자료 검색 `search`, 원문 조회 `fetch`. UCP 2026-08-25 별칭 4개(`search_catalog`, `lookup_catalog`, `get_product`, `ask_business`)는 별도 엔드포인트 `/mcp-ucp`에 있습니다(합계 14개).
 - **`/mcp-life` 가전·구매 서버 도구 10개** (라이브 `tools/list` 2026-12-28 KST · `jigumbuy-life` v1.5.0): 가전 소모품 유지비 `estimate_maintenance_cost`, 수리 vs 교체 `repair_vs_replace`, 구매 vs 렌탈 TCO `compare_buy_vs_rental`·`list_rental_tco_top`, 가전 환급 `check_appliance_rebate`·`list_active_rebates_kr`, 세일·신상 캘린더 `list_upcoming_sales_kr`·`check_launch_wait_advice`, 매장 카탈로그 `search_store_catalog`, 가전 설치 추가금 `estimate_appliance_install_fee`.
-- **`/mcp-life-lab` 추천·계산 서버 도구 10개** (라이브 `tools/list` 2026-12-28 KST · `jigumbuy-life-lab` v1.5.0): 전공별 노트북 `recommend_laptop_by_major`, TV·모니터 호환 `recommend_tv_monitor_compat`, 파워뱅크·모니터암·메시 `calc_power_mount_mesh`, 그리고 라이프 7도구 — 혼수 가전 패키지 예산 `calc_appliance_bundle_budget`, OLED 번인 보증 `compare_oled_burnin`, 카메라·렌즈·드론 `recommend_camera_lens_drone`, 반려동물 유지비 `calc_pet_consumable_cost`, 육아 월 예산 `calc_baby_stage_budget`, 해외여행 전압·보조배터리 `check_travel_voltage_baggage`, 생필품 단위당 가격 `calc_daily_consumable_unit`.
-- **제휴 고지 20/20 일관 표시** (331차 · 2026-12-28 08:36 KST 라이브): `/mcp-life` 10도구 + `/mcp-life-lab` 10도구 모두 응답 본문 끝 1줄에 `쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`를 표시하고 `structuredContent.affiliate_notice`에도 같은 문구를 담습니다.
+- **`/mcp-life-lab` 추천·계산 서버 도구 15개** (라이브 `tools/list` 2026-12-28 KST · `jigumbuy-life-lab` v1.6.0): 고단가 3도구 — 전공별 노트북 `recommend_laptop_by_major`, TV·모니터 호환 `recommend_tv_monitor_compat`, 파워뱅크·모니터암·메시 `calc_power_mount_mesh`, 라이프 7도구 — 혼수 가전 패키지 예산 `calc_appliance_bundle_budget`, OLED 번인 보증 `compare_oled_burnin`, 카메라·렌즈·드론 `recommend_camera_lens_drone`, 반려동물 유지비 `calc_pet_consumable_cost`, 육아 월 예산 `calc_baby_stage_budget`, 해외여행 전압·보조배터리 `check_travel_voltage_baggage`, 생필품 단위당 가격 `calc_daily_consumable_unit`, 그리고 신규 5도구 — 가전 전기요금 `estimate_electricity_cost_kr`, 평수·환경→용량 `size_air_appliance_kr`, 로컬 LLM VRAM→기기 `recommend_local_llm_setup_kr`, 해외직구 관부가세 `check_overseas_direct_cost_kr`, 이사·입주 총비용 `estimate_move_in_cost_kr`. 지금사 MCP 전체 **39도구** (`/mcp` 10 + `/mcp-ucp` 4 + `/mcp-life` 10 + `/mcp-life-lab` 15).
+- **제휴 고지 25/25 일관 표시** (334차 · 2026-12-28 11:02 KST 배포 · 11:27 KST 라이브 재확인): `/mcp-life` 10도구 + `/mcp-life-lab` 15도구 모두 응답 본문 끝 1줄에 `쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`를 표시하고 `structuredContent.affiliate_notice`에도 같은 문구를 담습니다. 도구 응답에 `/go/` 제휴 링크는 0건입니다.
+- **무상태·유료 배치 무관**: 서버는 세션·쿠키·대화를 저장하지 않고 요청마다 독립적으로 답합니다(`Mcp-Session-Id` 발급 없음 · `initialize` 없이도 `tools/call` 동작). 가격·추천·판정은 관측 확인가와 공개 계산 규칙으로만 계산하며, 유료 배치(광고 슬롯)로 순위나 판정을 바꾸지 않습니다. 수익은 도구가 인용하는 지금사 페이지의 제휴 링크에만 있습니다.
 - **무인증·읽기 전용**: API 키·OAuth·가입이 필요 없습니다. 어떤 도구도 주문·결제·계정 변경을 하지 않습니다.
 - **공개 서비스센터 페이지 4종**: 삼성전자서비스 166곳 · LG전자서비스 108곳 · 애플 직영·공인 80곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) — <https://jigumbuy.com/tools/samsung-service> · <https://jigumbuy.com/tools/lg-service> · <https://jigumbuy.com/tools/apple-service> · <https://jigumbuy.com/tools/pc-brand-service>
-- **사진·바코드 가격검색 카탈로그**: **64,105종** · EAN-13 바코드 **38,002종** · 대표색 **63,996종** (2026-12-28 KST 라이브 기준) — <https://jigumbuy.com/cam>
+- **사진·바코드 가격검색 카탈로그**: **66,963종** · EAN-13 바코드 **40,860종** · 대표색 **66,851종** (2026-12-28 KST 라이브 기준) — <https://jigumbuy.com/cam>
 - **AI 직답 가이드 11장** (2026-12-27 KST 라이브 · 각 `.md` 미러 포함): `/guide/laptop-major-2027` · `/guide/tv-monitor-hdmi21-2027` · `/guide/appliance-install-fee-2027` · `/guide/power-mount-mesh-calc-2027` · `/guide/oled-tv-burnin-2027` · `/guide/appliance-bundle-2027` · `/guide/camera-lens-drone-2027` · `/guide/pet-cost-calculator-2027` · `/guide/baby-stage-budget-2027` · `/guide/travel-voltage-battery-2027` · `/guide/daily-unit-price-2027` — 영문 본문 “AI-answer guides” 절
 - **네이버 AI 브리핑 인용**: 2026-12-27 KST 실측에서 네이버 통합검색 'SSD 가격 그래프'의 AI 브리핑 답변이 지금사 `/ssd`의 90일 관측 수치(144,000원~301,500원, 오늘 212,500원, 90일 최저 대비 +47.6%)를 출처 칩 `지금사`와 함께 인용했습니다.
 - **3D 쇼룸 placeholder 0**: 비GPU 부품의 placeholder GLB가 0개입니다(gpu·cooler·ram·ssd·psu·board·cpu·case 전 카테고리 0, 211차 재제작 완료 · 2026-12-26 KST)
-- **연결**: `https://jigumbuy.com/mcp` (가격 10도구) · `https://jigumbuy.com/mcp-life` (가전·구매 10도구) · `https://jigumbuy.com/mcp-life-lab` (추천·계산 10도구) · `https://jigumbuy.com/mcp-ucp` (UCP 별칭 4도구) — Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
+- **연결**: `https://jigumbuy.com/mcp` (가격 10도구) · `https://jigumbuy.com/mcp-life` (가전·구매 10도구) · `https://jigumbuy.com/mcp-life-lab` (추천·계산 15도구) · `https://jigumbuy.com/mcp-ucp` (UCP 별칭 4도구) — 합계 **39도구** · Streamable HTTP · JSON-RPC 2.0 · MCP 프로토콜 2025-11-25
 
 [지금사 (jigumbuy.com)](https://jigumbuy.com) is a Korean price-comparison site for PC parts and consumer IT gear. Its main feature is a [3D PC build showroom](https://jigumbuy.com/showroom) where you pick a case, cooler, GPU and the rest and see the assembled build before buying.
 
@@ -36,7 +37,7 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Transport** | Streamable HTTP, JSON-RPC 2.0 over `POST` |
 | **Protocol version** | `2025-11-25` (older client versions are negotiated down on `initialize`) |
 | **Server** | `jigumbuy-price` v1.4.0 |
-| **Life servers (10 + 10 tools)** | `https://jigumbuy.com/mcp-life` — `jigumbuy-life` v1.5.0, **10 tools** (appliance care, rebates, sales calendar, store catalog, install fees) · `https://jigumbuy.com/mcp-life-lab` — `jigumbuy-life-lab` v1.5.0, **10 tools** (laptop / TV / monitor recommendations, budget and compatibility calculators, 7 daily-life calculators) |
+| **Life servers (10 + 15 tools = 25)** | `https://jigumbuy.com/mcp-life` — `jigumbuy-life` v1.5.0, **10 tools** (appliance care, rebates, sales calendar, store catalog, install fees) · `https://jigumbuy.com/mcp-life-lab` — `jigumbuy-life-lab` v1.6.0, **15 tools** (laptop / TV / monitor recommendations, budget and compatibility calculators, 7 daily-life calculators, + 5 new: electricity bill, air-appliance sizing, local LLM VRAM, overseas direct-buy duty, moving & move-in cost) |
 | **UCP alias endpoint** | `https://jigumbuy.com/mcp-ucp` — 4 UCP 2026-08-25 alias tools (`search_catalog`, `lookup_catalog`, `get_product`, `ask_business`) |
 | **Auth** | none — no API key, no OAuth, no sign-up |
 | **Writes** | read-only. Every tool carries `readOnlyHint: true`; the server never places an order, changes a price, or touches a user account |
@@ -44,7 +45,7 @@ This repository is the **public integration guide** for the site's remote MCP se
 | **Server card** | <https://jigumbuy.com/.well-known/mcp/server-card.json> |
 | **Manifest** | <https://jigumbuy.com/.well-known/mcp.json> (tool `inputSchema` included) |
 | **Machine index** | <https://jigumbuy.com/llms.txt> · <https://jigumbuy.com/.well-known/agent.json> |
-| **Official MCP Registry** | `com.jigumbuy/price` · manifest in this repo: [`server.json`](server.json) |
+| **Official MCP Registry** | `com.jigumbuy/price` 1.4.0 · `com.jigumbuy/life` 1.5.0 · `com.jigumbuy/life-lab` 1.6.0 (published 2026-12-28 KST, 15 tools) · manifest in this repo: [`server.json`](server.json) |
 | **UCP binding** | <https://jigumbuy.com/.well-known/ucp> (UCP 2026-08-25 · 4 alias tools · endpoint `https://jigumbuy.com/mcp-ucp`) |
 | **Glama connector** | <https://glama.ai/mcp/connectors/com.jigumbuy/price> |
 | **mcptry** | <https://mcptry.com/servers/com.jigumbuy/price> · **mcp.tc** <https://mcp.tc/i/jigumbuy> |
@@ -81,11 +82,13 @@ Bindings of the same data for the UCP 2026-08-25 catalog/ask profile (<https://j
 
 Every `/mcp` tool returns both a short `text` rendering for the model and a `structuredContent` object you can parse.
 
-## `/mcp-life` (10 tools) + `/mcp-life-lab` (10 tools) — 20 life tools (`jigumbuy-life` / `jigumbuy-life-lab` v1.5.0)
+## `/mcp-life` (10 tools) + `/mcp-life-lab` (15 tools) — 25 life tools (`jigumbuy-life` v1.5.0 / `jigumbuy-life-lab` v1.6.0)
 
-Two remote MCP servers on the same host split the 20 daily-life tools 10 + 10: **`https://jigumbuy.com/mcp-life`** (`serverInfo: jigumbuy-life 1.5.0`, **10 tools** — appliance care, rebates, sales calendar, store catalog, install fees) and **`https://jigumbuy.com/mcp-life-lab`** (`serverInfo: jigumbuy-life-lab 1.5.0`, **10 tools** — laptop / TV / monitor recommendations and budget / compatibility calculators). Both: Streamable HTTP · JSON-RPC 2.0 · protocol `2025-11-25` · no auth · read-only (`readOnlyHint: true` on all 20) · `outputSchema` on all 20. Live `tools/list` (2026-12-28 08:52 KST): `/mcp-life` = **10 tools**, `/mcp-life-lab` = **10 tools** (20 total); `tools/call` by any of the 20 tool names is still accepted on either endpoint. All 20 replies carry a `Source:` line, a dated 2026-12-27 KST snapshot and a jigumbuy.com link. Unknown values stay `null` (no guessing).
+Two remote MCP servers on the same host split the 25 daily-life tools 10 + 15: **`https://jigumbuy.com/mcp-life`** (`serverInfo: jigumbuy-life 1.5.0`, **10 tools** — appliance care, rebates, sales calendar, store catalog, install fees) and **`https://jigumbuy.com/mcp-life-lab`** (`serverInfo: jigumbuy-life-lab 1.6.0`, **15 tools** — laptop / TV / monitor recommendations, budget / compatibility / daily-life calculators, plus 5 new calculators: electricity bill, air-appliance sizing, local LLM VRAM setup, overseas direct-buy duty, moving & move-in cost). Both: Streamable HTTP · JSON-RPC 2.0 · protocol `2025-11-25` · no auth · read-only (`readOnlyHint: true` on all 25) · `outputSchema` on all 25. Live `tools/list` (2026-12-28 11:27 KST): `/mcp-life` = **10 tools**, `/mcp-life-lab` = **15 tools** (25 total; with `/mcp` 10 + `/mcp-ucp` 4 the site serves **39 tools**); `tools/call` by any of the 25 tool names is accepted on either endpoint. Replies carry a `Source:` / citation line, a dated snapshot (2026-12-27 KST for tools #1–10, 2026-12-28 KST for the new five #11–15) and a jigumbuy.com link. Unknown values stay `null` (no guessing).
 
-**Affiliate notice — 20/20 consistent (331차 deploy, 2026-12-28 08:36 KST).** Every reply from all 20 tools on both endpoints (10 + 10) ends with the same single line `쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.` followed by the jigumbuy.com CTA line, and carries the identical string in `structuredContent.affiliate_notice` (re-checked live 2026-12-28 08:52 KST: 20/20). Tool replies contain no `/go/` affiliate links; the jigumbuy.com pages they link to may carry Coupang Partners / Adpick partner links and display the same notice.
+**Affiliate notice — 25/25 consistent (334차 deploy, 2026-12-28 11:02 KST).** Every reply from all 25 tools on both endpoints (10 + 15) ends with the same single line `쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.` followed by the jigumbuy.com CTA line, and carries the identical string in `structuredContent.affiliate_notice` (re-checked live 2026-12-28 11:27 KST: 25/25). Tool replies contain no `/go/` affiliate links; the jigumbuy.com pages they link to may carry Coupang Partners / Adpick partner links and display the same notice.
+
+**Stateless, and no paid placement.** The servers keep no session, cookie or conversation state — no `Mcp-Session-Id` is issued and each POST is answered on its own (`tools/call` works without `initialize`). Prices, picks and verdicts come from the observed-price database and published calculation rules; no one can pay for a ranking or a verdict, and tool results contain no ad slots. The only commercial element is the affiliate notice above; monetization is limited to the partner links on the jigumbuy.com pages the tools cite.
 
 **`/mcp-life` — 10 tools (`jigumbuy-life` v1.5.0)**
 
@@ -102,7 +105,7 @@ Two remote MCP servers on the same host split the 20 daily-life tools 10 + 10: *
 | 9 | `search_store_catalog` | "다이소·올리브영·무인양품·돈키호테·LOHACO·겨울 대표 50종 온라인 관측가" | `query`, `store` (`daiso`/`muji`/`oliveyoung`/`donki`/`lohaco`/`winter`/`all`), `limit` (1–10) | 300 items = 6 channels × top-50 lists · observed online price (card-price basis, shipping extra) — not the store's shelf price |
 | 10 | `estimate_appliance_install_fee` | "식세기 싱크대 타공비 얼마? · 2in1 에어컨 배관 앵글" — official LG/Samsung install extra fees | `category` (`air-conditioner`, `refrigerator`, `washer-dryer`, `dishwasher`, `induction`, `tv-wallmount`, `pickup`, `common`), `brand`, `scenario`, `include_free_disposal`, `query` | 446 official rows (VAT included) · 38 questions · 8 categories · used-appliance free pickup 1599-0903 |
 
-**`/mcp-life-lab` — 10 tools (`jigumbuy-life-lab` v1.5.0)**
+**`/mcp-life-lab` — 15 tools (`jigumbuy-life-lab` v1.6.0)**
 
 | # | Tool | What it answers (Korean shopper question) | Main arguments | Snapshot (2026-12-27 KST) |
 |---|---|---|---|---|
@@ -117,11 +120,17 @@ Two remote MCP servers on the same host split the 20 daily-life tools 10 + 10: *
 | 9 | `check_travel_voltage_baggage` | "일본 돼지코 몇 개? · 20000mAh 보조배터리 기내 돼?" — destination voltage/plug, step-down need, power-bank Wh limits | `country` (18 countries; id or Korean/English name), `power_bank_wh` or `power_bank_mah` (+`power_bank_v`, default 3.7), `airline`, `category`, `query`, `limit` | 18 countries · 25 products · 48 questions · plug types 11 · airlines 10 · 2026-04-20 ICAO/MOLIT power-bank rule |
 | 10 | `calc_daily_consumable_unit` | "액체세제 100mL당 얼마면 싸? · 3인가구 화장지 월 몇 롤 · 생수 2L vs 500mL 단가" — unit price and household monthly consumption | `category` (`laundry`/`toilet_paper`/`wet_wipes`/`coffee`/`water`), `household_size` (1–4), `price_krw` + `volume_ml`/`length_m`/`sheets`/`capsules`, `query`, `limit` | 35 items · 45 questions · bulk-vs-small 10 cases · per 100mL / per 10m / per sheet / per capsule |
 
-Rules shared by all 20 tools:
+| 11 | `estimate_electricity_cost_kr` | "제습기 24시간 틀면 한 달 전기요금 얼마? · 전기히터 2000W 전기세 · 누진제 3구간 · 1,000kWh 슈퍼유저" — Korean appliance electricity bill on the KEPCO 2026 Q4 progressive tariff (low / high voltage) | `appliance` (30 presets or Korean alias), `watt`, `hours_per_day`, `days_per_month`, `quantity`, `monthly_kwh_before`, `season`, `month`, `contract` (`low_voltage`/`high_voltage`), `model_query`, `query`, `limit` | 2026 Q4 KEPCO tariff · 30 presets · 91 models · dehumidifier 266W × 24h × 30d = 191.5 kWh → **+60,110 KRW/month** on a 250 kWh home (bill 104,990, tier 3↑) |
+| 12 | `size_air_appliance_kr` | "34평 거실 에어컨 몇 평형? · 20평 공기청정기 CADR · 10평 가습기 mL/h · 원룸 제습기 몇 L" — AC kW/BTU, air-purifier CADR (m³/h), humidifier mL/h, dehumidifier L/day by floor area and environment | `kind` (required: `air_conditioner`/`air_purifier`/`humidifier`/`dehumidifier`), `pyeong` or `width_m`+`length_m`, `ceiling_m`, `room_type`, `env`, `temp_c`, `rh_now`, `rh_target`, `budget_max`, `monthly_kwh_before`, `month`, `query`, `limit` | 46 models (AC 23 · dehumidifier 9 · purifier 8 · humidifier 6) · 34평 living = 17평 → **6.8 kW · 17평형 (23,203 BTU)**, 7.2 kW recommended · lowest 900,000 KRW |
+| 13 | `recommend_local_llm_setup_kr` | "로컬 LLM 70B 돌릴 GPU? · 맥미니 32GB로 llama 몇 B · RTX 5060 Ti 16GB 로컬 LLM" — local-LLM VRAM need → GPU / Mac / RAM / SSD picks | `model_name` (Ollama tag ok), `params_b`, `model_file_gb`, `quant` (`Q4_K_M`/`Q8_0`/`FP16`), `platform_pref`, `budget_krw`, `existing_gpu`, `existing_ram_gb`, `include_video_editing`, `query`, `limit` | 31 models · unified ×0.75, VRAM −1GB, need = file + 2GB, fit / tight / over · Qwen3 14B Q4_K_M (9.3 GB file, 11.3 GB need) on RTX 5060 Ti 16GB → **tight** · GPU 1,260,660 KRW |
+| 14 | `check_overseas_direct_cost_kr` | "미국에서 900달러 노트북 직구 세금 얼마? · 일본 카메라 400달러 관부가세 · 아이패드 직구 vs 국내 어디가 싸?" — overseas direct-buy duty/VAT and landed cost vs Korean confirmed prices | `price`, `currency`, `origin` (`us`/`eu`/`jp`/`cn`/`other`), `category` (21 categories), `shipping`, `shipping_krw`, `delivery_mode` (`express`/`postal`), `exch_rate`, `duty_rate_pct`, `wireless_override`, `domestic_price_krw`, `product_query`, `query` | De minimis US $200 / others $150 (radio devices $150 even from the US) · 21 duty categories · weekly customs FX 1,338.48 KRW/USD (2026-12-27 ~ 2027-01-02) · US laptop $900 + $30 shipping → duty 0% + VAT 124,478 = landed **1,369,264 KRW** |
+| 15 | `estimate_move_in_cost_kr` | "24평 포장이사 비용 · 34평 이사+입주청소+에어컨 이전 1대 · 원룸 반포장이사 · 이사 후 새 가전 예산" — moving + cleaning + appliance relocation + new-appliance bundle total | `size` (6 sizes) or `pyeong`, `move_type` (`full_pack`/`half_pack`/`general`/`delivery_only`), `distance_km`, `from_floor`/`to_floor`/`elevator_from`/`elevator_to`, `date_flags`, `addons`, `aircon_type`, `preset_id`, `new_appliance_budget_krw`, `query` | 2026 public moving quotes (6 sizes × 4 move types, date / distance / ladder surcharges, cleaning, relocation, 12 bundle presets) · 24평 full-pack + 24평 move-in cleaning → **1,238,000–1,710,000 KRW** (mid 1,474,000) |
 
-- The seven life calculators on `/mcp-life-lab` (#4–10: `calc_appliance_bundle_budget` · `compare_oled_burnin` · `recommend_camera_lens_drone` · `calc_pet_consumable_cost` · `calc_baby_stage_budget` · `check_travel_voltage_baggage` · `calc_daily_consumable_unit`) accept an optional free-text `query` (2–200 chars) and `limit` (auto-clamped 1–5); a bare question that matches the built-in Q&A returns `mode: "qa_only"` with the matched question and answer. Several earlier tools also take `query` and/or `limit` — see each `inputSchema`.
-- The seven life calculators cap replies at ≤ 12,000 chars text / ≤ 28,000 B `structuredContent`; JSON-RPC bodies over 16 KB return HTTP 413.
-- Each tool exposes a Korean `title` in `annotations` (tool picker label); all 20 carry `readOnlyHint: true` (with `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`).
+Rules shared by all 25 tools:
+
+- The seven life calculators on `/mcp-life-lab` (#4–10: `calc_appliance_bundle_budget` · `compare_oled_burnin` · `recommend_camera_lens_drone` · `calc_pet_consumable_cost` · `calc_baby_stage_budget` · `check_travel_voltage_baggage` · `calc_daily_consumable_unit`) accept an optional free-text `query` (2–200 chars) and `limit` (auto-clamped 1–5); a bare question that matches the built-in Q&A returns `mode: "qa_only"` with the matched question and answer. The five new calculators (#11–15) also accept an optional Korean `query` (e.g. "34평 거실 에어컨 몇 평형") and parse the appliance, area, price or move details from it; #11–13 take `limit` (1–5). Several earlier tools also take `query` and/or `limit` — see each `inputSchema`.
+- The seven life calculators (#4–10) cap replies at ≤ 12,000 chars text / ≤ 28,000 B `structuredContent`; the five new calculators (#11–15) apply the same 12,000-char text cap (structuredContent stays small — the citation envelope is `answer_ko` + `table_md` + `sources`). JSON-RPC bodies over 16 KB return HTTP 413.
+- Each tool exposes a Korean `title` in `annotations` (tool picker label); all 25 carry `readOnlyHint: true` (with `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`).
 - Links point to jigumbuy.com (`/p/<slug>` when registered, `/search?q=` otherwise) — no external domains and no `/go/` links.
 
 ## AI-answer guides — 11 direct-answer pages (verified 2026-12-27 19:35 KST)
@@ -144,11 +153,11 @@ Eleven Korean question-first guides back the `/mcp-life` and `/mcp-life-lab` cal
 
 `.md` mirror URLs are the guide URL plus `.md` (e.g. <https://jigumbuy.com/guide/oled-tv-burnin-2027.md>, `content-type: text/markdown`). Naver AI Briefing citation (2026-12-27 KST): a live Naver search for `SSD 가격 그래프` answered with jigumbuy.com's 90-day observed SSD numbers (144,000–301,500 KRW, today 212,500 KRW, +47.6% vs the 90-day low) and a `지금사` source chip — <https://jigumbuy.com/ssd>.
 
-## Ask the life servers like this — 20 verified questions (2026-12-27 KST)
+## Ask the life servers like this — 25 verified questions (2026-12-27 · 2026-12-28 KST)
 
-One live `tools/call` per life tool, executed on **2026-12-27 19:33–19:35 KST** (then a single 20-tool `/mcp-life`; since the 328차 deploy on 2026-12-27 KST, rows 1–9 and 12 are listed on `https://jigumbuy.com/mcp-life` and rows 10, 11 and 13–20 on `https://jigumbuy.com/mcp-life-lab` — the tool names, arguments and answers are unchanged, and `tools/call` accepts all 20 names on either endpoint). Each row is the question a Korean shopper would type, the tool + arguments used, and the number the server returned with its 2026-12-27 KST snapshot date. Prices move — the date is part of the answer.
+One live `tools/call` per life tool: rows 1–20 on **2026-12-27 19:33–19:35 KST** and rows 21–25 (the five new tools of `jigumbuy-life-lab` v1.6.0, 334차 deploy 2026-12-28 11:02 KST) on **2026-12-28 11:27 KST**. Live `tools/list` lists rows 1–9 and 12 on `https://jigumbuy.com/mcp-life` and rows 10, 11 and 13–25 on `https://jigumbuy.com/mcp-life-lab` — the tool names, arguments and answers are unchanged, and `tools/call` accepts all 25 names on either endpoint. Each row is the question a Korean shopper would type, the tool + arguments used, and the number the server returned with its snapshot date (2026-12-27 KST for rows 1–20; 2026-12-28 KST for rows 21–25). Prices move — the date is part of the answer.
 
-| # | Question (as asked) | Tool + args | Measured answer (2026-12-27 KST) | Page |
+| # | Question (as asked) | Tool + args | Measured answer (snapshot date in answer; rows 1–20 = 2026-12-27, rows 21–25 = 2026-12-28 KST) | Page |
 |---|---|---|---|---|
 | 1 | 로보락 S8 MaxV Ultra 1년 유지비 얼마? | `estimate_maintenance_cost` (`product_id: roborock-s8-maxv-ultra`, `years: 1`) | 1년 유지비 **159,148–276,448 KRW** (median assumption 198,249 KRW, 6 parts) · main brush 38,000–76,000 · side brush 12,000–24,000 · dust bag 41,848 | <https://jigumbuy.com/price-trend/robot-vacuum> |
 | 2 | 쿠쿠 밥솥 수리 견적 8만 원, 새 제품 25만 원이면? | `repair_vs_replace` (`category: rice_cooker`, `brand: 쿠쿠`, `repair_quote_krw: 80000`, `new_device_price_krw: 250000`, `expected_new_life_years: 8`) | verdict **repair** — quote is 32% of the new price, break-even **30.7 months**; 신품 월비용 2,604 KRW | <https://jigumbuy.com/products/rice-cooker> |
@@ -170,20 +179,30 @@ One live `tools/call` per life tool, executed on **2026-12-27 19:33–19:35 KST*
 | 18 | 7kg 아기 기저귀 몇 단계? 하루 몇 장? | `calc_baby_stage_budget` (`query: 7kg 아기 기저귀 몇 단계? 하루 몇 장?`) | 4~6개월(m4_6) · 하기스 **3단계 6~10kg** · 하루 7~9회(평균 8) → **월 240매** · standard 449 KRW → 107,760 + 분유 general 132,000 = **월 239,760 KRW** | <https://jigumbuy.com/guide/baby-stage-budget-2027> |
 | 19 | 일본 여행 돼지코 필요해? 20,000mAh 보조배터리 기내 돼? | `check_travel_voltage_baggage` (`country: japan`, `power_bank_mah: 20000`) | 일본 100V · 플러그 A/B (한국 플러그 불가) · 220V 전용 기기는 강압 변압기 필요 · 20,000mAh = **74Wh** → 100Wh 이하: 기내 반입 가능(전체 2개 안에서) · 승인 불필요 · 위탁 불가 | <https://jigumbuy.com/guide/travel-voltage-battery-2027> |
 | 20 | 액체세제 100mL당 얼마면 싸? | `calc_daily_consumable_unit` (`query: 액체세제 100mL당 얼마면 싸?`) | 액체세탁세제 **314~370 KRW/100mL** (액츠 퍼펙트 2.7L 1개 8,490원 = 314원 최저 · 퍼실 컬러젤 10L 370원) · 1회 일반 142원 / 드럼 66원 | <https://jigumbuy.com/guide/daily-unit-price-2027> |
+| 21 | 제습기 24시간 틀면 한 달 전기요금 얼마? | `estimate_electricity_cost_kr` (`appliance: dehumidifier`, `monthly_kwh_before: 250`, `month: 3`) | 2026 Q4 한전 저압·기타계절 기준 제습기(12~20L급) 266W × 24h × 30일 = 191.5kWh → 평소 250kWh 집 **월 60,110원 추가** (청구 104,990원 · 3구간↑) · 대표 7가전 표에 스탠드 에어컨 +68,970 · 전기히터 2,000W +164,570 | <https://jigumbuy.com/guide/dehumidifier-power-cost> |
+| 22 | 34평 거실 에어컨 몇 평형? | `size_air_appliance_kr` (`kind: air_conditioner`, `pyeong: 34`, `room_type: living`) | 34평 거실(공급면적 1/2) = 17평 → 필요 **6.8kW · 17평형(23,203 BTU)**, 권장 7.2kW · 최저 900,000 KRW (평수표 12·15·18·20·24평) | <https://jigumbuy.com/guide/air-conditioner-choose> |
+| 23 | 미국에서 900달러 노트북 직구하면 세금 얼마? | `check_overseas_direct_cost_kr` (`price: 900`, `currency: USD`, `shipping: 30`, `origin: us`, `category: laptop`) | 미국발 노트북 $900 + 배송 $30 → 전파법 대상이라 목록통관 $150 기준 · 관세 0% + 부가세 10% **124,478원** = 총세액 124,478원 · **도착가 1,369,264원** (과세환율 1,338.48원) | <https://jigumbuy.com/guide/laptop-price-position-check> |
+| 24 | 24평 포장이사 + 입주청소 비용? | `estimate_move_in_cost_kr` (`size: pyeong20`, `move_type: full_pack`, `addons: {cleaning: true}`) | 기본 이사비 950,000~1,350,000 + 입주청소 24평 288,000~360,000 → **총 1,238,000~1,710,000원** (중간 1,474,000원) · 2026 공개 시세 기반 추정, 업체 견적 아님 | <https://jigumbuy.com/guide/appliance-install-fee-2027> |
+| 25 | RTX 5060 Ti 16GB로 로컬 LLM 돌릴 수 있어? | `recommend_local_llm_setup_kr` (`model_name: qwen3-14b`, `existing_gpu: RTX 5060 Ti 16GB`) | RTX 5060 Ti 16GB(사용 15GB)에서 Qwen3 14B Q4_K_M(파일 9.3GB · 필요 11.3GB)는 **여유 작음(tight)** · Q8_0 17.8GB over · FP16 32.7GB over · 기기 확인가 1,260,660원 | <https://jigumbuy.com/tools/llm-mem> |
 
-Copy-paste prompts for `/mcp-life-lab` (the seven life calculators):
+Copy-paste prompts for `/mcp-life-lab` (the seven life calculators and the five new calculators):
 
 - "지금사 `/mcp-life-lab`의 `calc_appliance_bundle_budget`으로 신혼 24평 1,000만 원 가전 패키지 짜 줘 — 설치비 포함 총액이랑 모델 링크 같이."
 - "`check_travel_voltage_baggage`로 일본 전압·돼지코랑 20,000mAh 보조배터리 기내 규정 확인해 줘."
 - "`compare_oled_burnin`으로 LG OLED TV 번인 보증이 공식적으로 몇 년인지 확인해 줘 — 공식 문구가 없으면 없다고 말해."
 - "`calc_pet_consumable_cost`로 4kg 중성화 고양이 하루 사료량이랑 한 달 사료·모래 비용 알려줘."
+- "`estimate_electricity_cost_kr`로 제습기 24시간 한 달 전기요금이 평소 250kWh 집에서 얼마나 더 나오는지 알려줘."
+- "`size_air_appliance_kr`로 34평 거실 에어컨이 몇 평형·몇 kW 필요한지 계산해 줘."
+- "`check_overseas_direct_cost_kr`로 미국 900달러 노트북 직구 관부가세랑 도착가 계산해 줘."
+- "`estimate_move_in_cost_kr`로 24평 포장이사 + 입주청소 총비용 범위 알려줘."
+- "`recommend_local_llm_setup_kr`로 RTX 5060 Ti 16GB에서 Qwen3 14B 돌릴 수 있는지 확인해 줘."
 
 
 ## Ask it like this — verified answers (2026-12-25, KST)
 
 The rows below are the live answers returned by `https://jigumbuy.com/mcp` on **2026-12-25 (KST)**. Each one is a question a Korean shopper would type, the number the server returned with its observation date, and the jigumbuy.com page to cite. Prices move — the date is part of the answer.
 
-Re-checked on **2026-12-28 08:52 KST** (331차 live, etag `9505ad16…`): `/mcp` `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `/mcp` `tools/list` → **10 tools** (`search` and `fetch` included; every one `readOnlyHint: true` with a Korean `title` and an `outputSchema`), `/mcp-ucp` `tools/list` → **4 tools**, `/mcp-life` `initialize` → HTTP 200 (`jigumbuy-life` 1.5.0) with `tools/list` → **10 tools**, `/mcp-life-lab` `initialize` → HTTP 200 (`jigumbuy-life-lab` 1.5.0) with `tools/list` → **10 tools**, and all 20 life tools return the affiliate notice (20/20). Earlier, on 2026-12-27 19:30 KST: `search_products("RTX 5070", limit 3)` → 14 matching models, lowest **1,410,000 KRW** (이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB, observed 2026-12-21); today's lowest confirmed 1,420,970 KRW (COLORFUL RTX 5070 GAMING 12GB, 2026-12-27).
+Re-checked on **2026-12-28 11:27 KST** (334차 live): `/mcp` `initialize` → HTTP 200 (`jigumbuy-price` 1.4.0, protocol `2025-11-25`), `/mcp` `tools/list` → **10 tools** (`search` and `fetch` included; every one `readOnlyHint: true` with a Korean `title` and an `outputSchema`), `/mcp-ucp` `tools/list` → **4 tools**, `/mcp-life` `initialize` → HTTP 200 (`jigumbuy-life` 1.5.0) with `tools/list` → **10 tools**, `/mcp-life-lab` `initialize` → HTTP 200 (`jigumbuy-life-lab` 1.6.0) with `tools/list` → **15 tools** (39 tools across the four endpoints), and all 25 life tools return the affiliate notice (25/25). Earlier, on 2026-12-27 19:30 KST: `search_products("RTX 5070", limit 3)` → 14 matching models, lowest **1,410,000 KRW** (이엠텍 지포스 RTX 5070 MIRACLE WHITE D7 12GB, observed 2026-12-21); today's lowest confirmed 1,420,970 KRW (COLORFUL RTX 5070 GAMING 12GB, 2026-12-27).
 
 | Question (as asked) | Tool | Measured answer (2026-12-25 KST) | Page |
 |---|---|---|---|
@@ -232,7 +251,7 @@ Every center entry is a value from the official API or brand-page response (addr
 
 | Page | What it does | Live count |
 |---|---|---|
-| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **64,105 products** indexed (`GET /api/photo-search/config` → `index.vectors: 64105`, read at 2026-12-28 08:52 KST) · 대표색 `color.json` **63,996** · 바코드 `ean.json` **38,002** EAN-13 codes (live `POST /api/photo-search/ean {"code":"4580723060803"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `cosme_4580723060803` 「일로아 컬러 샴푸 베이지 170ml」 at 2026-12-28 08:52 KST) |
+| <https://jigumbuy.com/cam> | Photo or barcode (EAN-13) to online lowest price | **66,963 products** indexed (`GET /api/photo-search/config` → `index.vectors: 66963`, read at 2026-12-28 11:27 KST) · 대표색 `color.json` **66,851** · 바코드 `ean.json` **40,860** EAN-13 codes (live `POST /api/photo-search/ean {"code":"4580723060803"}` → HTTP 200 · `x-jigumbuy-ean: hit` · exact `cosme_4580723060803` 「일로아 컬러 샴푸 베이지 170ml」 at 2026-12-28 11:27 KST) |
 
 ## Connect
 
@@ -256,7 +275,7 @@ This repository ships a project-scoped [`.mcp.json`](.mcp.json), so running Clau
 }
 ```
 
-**Life servers — `/mcp-life` (10 tools) + `/mcp-life-lab` (10 tools)**
+**Life servers — `/mcp-life` (10 tools) + `/mcp-life-lab` (15 tools)**
 
 ```bash
 claude mcp add --transport http jigumbuy-life https://jigumbuy.com/mcp-life
@@ -276,7 +295,7 @@ claude mcp add --transport http jigumbuy-life-lab https://jigumbuy.com/mcp-life-
 }
 ```
 
-In ChatGPT (Plugins → + → Add custom MCP server) or Claude (Customize → Connectors → Add custom connector) add two connectors — `https://jigumbuy.com/mcp-life` (name it `지금사 Life`) and `https://jigumbuy.com/mcp-life-lab` (name it `지금사 Life Lab`) — both with **No authentication**. The 20 life tools (10 + 10) are listed in the `/mcp-life` + `/mcp-life-lab` section above.
+In ChatGPT (Plugins → + → Add custom MCP server) or Claude (Customize → Connectors → Add custom connector) add two connectors — `https://jigumbuy.com/mcp-life` (name it `지금사 Life`) and `https://jigumbuy.com/mcp-life-lab` (name it `지금사 Life Lab`) — both with **No authentication**. The 25 life tools (10 + 15 = 25; 39 tools in total with `/mcp` 10 + `/mcp-ucp` 4) are listed in the `/mcp-life` + `/mcp-life-lab` section above.
 
 
 **ChatGPT** (web — custom MCP servers are added as a plugin)
@@ -355,7 +374,7 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 
 - Site: <https://jigumbuy.com>
 - MCP server guide: <https://jigumbuy.com/mcp>
-- Life MCP server guides (10 + 10 tools): <https://jigumbuy.com/mcp-life> · <https://jigumbuy.com/mcp-life-lab>
+- Life MCP server guides (10 + 15 tools): <https://jigumbuy.com/mcp-life> · <https://jigumbuy.com/mcp-life-lab>
 - AI-answer guides (11): <https://jigumbuy.com/guide/laptop-major-2027> · <https://jigumbuy.com/guide/tv-monitor-hdmi21-2027> · <https://jigumbuy.com/guide/appliance-install-fee-2027> · <https://jigumbuy.com/guide/power-mount-mesh-calc-2027> · <https://jigumbuy.com/guide/oled-tv-burnin-2027> · <https://jigumbuy.com/guide/appliance-bundle-2027> · <https://jigumbuy.com/guide/camera-lens-drone-2027> · <https://jigumbuy.com/guide/pet-cost-calculator-2027> · <https://jigumbuy.com/guide/baby-stage-budget-2027> · <https://jigumbuy.com/guide/travel-voltage-battery-2027> · <https://jigumbuy.com/guide/daily-unit-price-2027>
 - 3D build showroom: <https://jigumbuy.com/showroom>
 - Price drops (RSS + JSON): <https://jigumbuy.com/feed.xml> · <https://jigumbuy.com/deals>
@@ -372,19 +391,19 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 
 지금사는 한국 PC 부품·IT 기기의 가격을 판매처에서 확인해 날짜와 함께 보여주는 사이트이고, 3D 쇼룸에서 조립 모습을 미리 볼 수 있습니다. 이 저장소는 그 사이트의 원격 MCP 서버(`https://jigumbuy.com/mcp`) 연결 안내 문서입니다. 서버는 지금사가 운영하며 소스는 비공개입니다.
 
-- 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25` · 서버 3개: `jigumbuy-price` v1.4.0 (`https://jigumbuy.com/mcp`, 10도구) · `jigumbuy-life` v1.5.0 (`https://jigumbuy.com/mcp-life`, **10도구**) · `jigumbuy-life-lab` v1.5.0 (`https://jigumbuy.com/mcp-life-lab`, **10도구**) · UCP 별칭 4도구는 `https://jigumbuy.com/mcp-ucp`
+- 인증·키 없이 읽기 전용, 스트림형 HTTP, MCP `2025-11-25` · 서버 3개: `jigumbuy-price` v1.4.0 (`https://jigumbuy.com/mcp`, 10도구) · `jigumbuy-life` v1.5.0 (`https://jigumbuy.com/mcp-life`, **10도구**) · `jigumbuy-life-lab` v1.6.0 (`https://jigumbuy.com/mcp-life-lab`, **15도구**) · UCP 별칭 4도구는 `https://jigumbuy.com/mcp-ucp` — 합계 **39도구** (`/mcp` 10 + `/mcp-ucp` 4 + `/mcp-life` 10 + `/mcp-life-lab` 15)
 - **`/mcp` 도구 10개** (`tools/list` 2026-12-28 KST): `search_products`(검색) · `get_product`(정확한 제품 확인가, 최대 10개) · `compare_products`(2~5개 비교·비교 카드) · `get_price_history`(90일 이력) · `list_price_changes`(기간 변동) · `recommend_3d_build`(예산별 3D 조립 견적) · `check_compatibility`(부품 호환성) · `check_buy_timing`(지금 살까? 구매 타이밍 판정) · `search`(비교 가이드·근거 자료 검색 → 결과 id) · `fetch`(그 id의 원문 주소·본문·확인가)
 - **`/mcp-ucp` UCP 별칭 4개** (같은 데이터의 UCP 2026-08-25 바인딩): `search_catalog` · `lookup_catalog` · `get_product`(UCP형) · `ask_business`
 - **`/mcp-life` 10도구** (`tools/list` 2026-12-28 KST · `jigumbuy-life` v1.5.0): 가전·쇼핑 9개(`estimate_maintenance_cost`, `repair_vs_replace`, `compare_buy_vs_rental`, `list_rental_tco_top`, `check_appliance_rebate`, `list_active_rebates_kr`, `list_upcoming_sales_kr`, `check_launch_wait_advice`, `search_store_catalog`) + 설치 추가금 1개(`estimate_appliance_install_fee`)
-- **`/mcp-life-lab` 10도구** (`tools/list` 2026-12-28 KST · `jigumbuy-life-lab` v1.5.0): 고단가 3개(`recommend_laptop_by_major`, `recommend_tv_monitor_compat`, `calc_power_mount_mesh`) + 라이프 7개(`calc_appliance_bundle_budget`, `compare_oled_burnin`, `recommend_camera_lens_drone`, `calc_pet_consumable_cost`, `calc_baby_stage_budget`, `check_travel_voltage_baggage`, `calc_daily_consumable_unit`). 두 엔드포인트 20도구 모두 응답 본문 끝 1줄에 같은 제휴 고지(`쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`)를 표시하고 `structuredContent.affiliate_notice`에도 같은 문구를 담습니다(20/20 일관 · 331차, 2026-12-28 08:36 KST). 영문 본문 “/mcp-life (10 tools) + /mcp-life-lab (10 tools)” 표와 “Ask the life servers like this — 20 verified questions” 표(2026-12-27 KST 실호출 20문항) 참고.
+- **`/mcp-life-lab` 15도구** (`tools/list` 2026-12-28 KST · `jigumbuy-life-lab` v1.6.0): 고단가 3개(`recommend_laptop_by_major`, `recommend_tv_monitor_compat`, `calc_power_mount_mesh`) + 라이프 7개(`calc_appliance_bundle_budget`, `compare_oled_burnin`, `recommend_camera_lens_drone`, `calc_pet_consumable_cost`, `calc_baby_stage_budget`, `check_travel_voltage_baggage`, `calc_daily_consumable_unit`) + 신규 5개(`estimate_electricity_cost_kr`, `size_air_appliance_kr`, `recommend_local_llm_setup_kr`, `check_overseas_direct_cost_kr`, `estimate_move_in_cost_kr`). 두 엔드포인트 25도구 모두 응답 본문 끝 1줄에 같은 제휴 고지(`쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.`)를 표시하고 `structuredContent.affiliate_notice`에도 같은 문구를 담습니다(25/25 일관 · 334차, 2026-12-28 11:02 KST 배포 · 11:27 KST 재확인). 도구 응답에 `/go/` 링크 0건 · 서버는 무상태(세션·쿠키 저장 없음) · 가격·추천·판정은 유료 배치와 무관합니다. 영문 본문 “/mcp-life (10 tools) + /mcp-life-lab (15 tools)” 표와 “Ask the life servers like this — 25 verified questions” 표(2026-12-27 KST 20문항 + 2026-12-28 KST 신규 5문항) 참고.
 - **AI 직답 가이드 11장**(2026-12-27 KST 라이브, 각 `.md` 미러 포함): 전공별 노트북 `/guide/laptop-major-2027` · TV·모니터 HDMI 2.1 `/guide/tv-monitor-hdmi21-2027` · 가전 설치 추가금 `/guide/appliance-install-fee-2027` · 파워뱅크·모니터암·메시 `/guide/power-mount-mesh-calc-2027` · OLED 번인 보증 `/guide/oled-tv-burnin-2027` · 가전 패키지 예산 `/guide/appliance-bundle-2027` · 카메라·렌즈·드론 `/guide/camera-lens-drone-2027` · 반려동물 유지비 `/guide/pet-cost-calculator-2027` · 육아 월 예산 `/guide/baby-stage-budget-2027` · 여행 전압·보조배터리 `/guide/travel-voltage-battery-2027` · 생필품 단가 `/guide/daily-unit-price-2027`
 - 모든 가격은 **관측 날짜가 붙은 확인가**이고, 관측이 없는 날은 비워 둡니다(보간 없음). 확인하지 못한 호환성 항목은 `not_checked`로 따로 표시합니다.
 - **붙이는 방법**: ChatGPT는 Plugins → + → Add custom MCP server에 `https://jigumbuy.com/mcp`(인증 없음) · Claude는 Customize → Connectors → Add → Add custom connector에 같은 URL · Perplexity는 Plugins → Add custom → Import plugin or skill from GitHub에 `https://github.com/suhany558-cmd/jigumbuy1`(이 저장소의 `plugin.json`+`mcp.json`, Pro/Max에서 Connect).
-- **질문 → 실측 숫자 → 지금사 URL 표**: 영문 본문 “Ask it like this — verified answers”(2026-12-25 KST 라이브 응답 11문항)와 “Ask the life servers like this — 20 verified questions”(2026-12-27 KST 라이브 응답 20문항)에 있습니다.
+- **질문 → 실측 숫자 → 지금사 URL 표**: 영문 본문 “Ask it like this — verified answers”(2026-12-25 KST 라이브 응답 11문항)와 “Ask the life servers like this — 25 verified questions”(2026-12-27 KST 라이브 응답 20문항 + 2026-12-28 KST 신규 5도구 5문항)에 있습니다.
 - 지금사는 판매자가 아니며, 결제·배송·반품의 당사자가 아닙니다. 답변에 쓸 때는 출처(지금사)와 관측일을 함께 표시해 주세요.
-- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
+- 공식 MCP 레지스트리 등재명: `com.jigumbuy/price` 1.4.0 · `com.jigumbuy/life` 1.5.0 · `com.jigumbuy/life-lab` 1.6.0 · Glama 커넥터: <https://glama.ai/mcp/connectors/com.jigumbuy/price> · 30일 업타임 100%(contextdog 328/328, 2026-12-26 06:29 KST 확인): <https://contextdog.com/s/com.jigumbuy/price>
 - 공식 서비스센터 무료 페이지(2026-12-26 라이브 확인): 삼성전자서비스 166곳 · LG전자서비스 108곳 · PC·주변기기 7개 브랜드(HP·레노버·ASUS·Dell·MSI·레이저·로지텍) · 애플 80곳
-- 사진 가격검색(<https://jigumbuy.com/cam>): **64,105종** 색인(대표색 63,996 · 바코드 EAN **38,002** / 2026-12-28 08:52 KST 기준) · 바코드(EAN) 조회 API · 라이브 `POST /api/photo-search/ean` EAN `4580723060803` → `cosme_4580723060803` exact hit
+- 사진 가격검색(<https://jigumbuy.com/cam>): **66,963종** 색인(대표색 66,851 · 바코드 EAN **40,860** / 2026-12-28 11:27 KST 기준) · 바코드(EAN) 조회 API · 라이브 `POST /api/photo-search/ean` EAN `4580723060803` → `cosme_4580723060803` exact hit
 - 네이버 AI 브리핑 인용(2026-12-27 KST): 'SSD 가격 그래프' 질의 답변이 지금사 `/ssd`의 90일 관측 수치를 출처 칩 `지금사`와 함께 인용
 - 3D 쇼룸 placeholder 0: 비GPU 부품 placeholder GLB 전 카테고리 0개(2026-12-26 KST)
 - **'지금 사도 될까?' 질문형 페이지**(2026-12-26 08:16 KST 라이브 확인): RTX 5070 `/gpu/rtx-5070` · 그래픽카드 `/gpu` · SSD `/ssd` · DDR5 램 `/ram` · 90일 최저가 목록 `/best` — 각 페이지가 질문·실측 숫자·판단 규칙에 답하고, 영문 본문의 질문 → 답 요약 → URL 표에 정리했습니다.
