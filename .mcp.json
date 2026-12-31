@@ -3,6 +3,14 @@
     "jigumbuy": {
       "type": "http",
       "url": "https://jigumbuy.com/mcp"
+    },
+    "jigumbuy-life": {
+      "type": "http",
+      "url": "https://jigumbuy.com/mcp-life"
+    },
+    "jigumbuy-life-lab": {
+      "type": "http",
+      "url": "https://jigumbuy.com/mcp-life-lab"
     }
   }
 }
