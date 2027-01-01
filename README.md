@@ -10,6 +10,9 @@
 [![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 [![McpDock](https://img.shields.io/badge/McpDock-MCP%20directory-9f1239)](https://mcpdock.windseed.app)
 
+**Add to Kiro:** [Add to Kiro — jigumbuy-price](https://kiro.dev/launch/mcp/add?name=jigumbuy-price&config=%7B%22url%22%3A%22https%3A%2F%2Fjigumbuy.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) (one-click install · streamable HTTP · no auth)  
+**Privacy Policy:** <https://jigumbuy.com/privacy> · **Support:** <founder@jigumbuy.com>
+
 ## 한국어 요약
 
 **지금사(jigumbuy.com)**는 한국 PC 부품·IT 제품 가격비교 사이트이며, 부품을 골라 조립된 모습을 먼저 보는 [3D PC 조립 쇼룸](https://jigumbuy.com/showroom)을 운영합니다. 이 저장소는 지금사 원격 MCP 서버(`https://jigumbuy.com/mcp`)의 공개 안내 문서입니다(서버 소스는 비공개, 문서만 공개).
@@ -965,6 +968,10 @@ claude mcp add --transport http jigumbuy-life-lab https://jigumbuy.com/mcp-life-
 In ChatGPT (Plugins → + → Add custom MCP server) or Claude (Customize → Connectors → Add custom connector) add two connectors — `https://jigumbuy.com/mcp-life` (name it `지금사 Life`) and `https://jigumbuy.com/mcp-life-lab` (name it `지금사 Life Lab`) — both with **No authentication**. The 108 life tools (48 + 60 = 108; 122 tools in total with `/mcp` 10 + `/mcp-ucp` 4) are listed in the `/mcp-life` + `/mcp-life-lab` section above.
 
 
+**Kiro** (one-click add)
+
+Open the [Add to Kiro](https://kiro.dev/launch/mcp/add?name=jigumbuy-price&config=%7B%22url%22%3A%22https%3A%2F%2Fjigumbuy.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) link — it installs the `jigumbuy-price` server (`https://jigumbuy.com/mcp`, no auth, read-only). Privacy Policy: <https://jigumbuy.com/privacy> · Support: <founder@jigumbuy.com>.
+
 **ChatGPT** (web — custom MCP servers are added as a plugin)
 
 1. Open **Plugins**, press **+** → **Add custom MCP server**.
@@ -1042,6 +1049,9 @@ Examples: `gpu-rtx-5060`, `gpu-rtx-5070`, `gpu-rtx-5090`, `cpu-9800x3d`, `ram-dd
 ## Links
 
 - Site: <https://jigumbuy.com>
+- Add to Kiro (one-click): <https://kiro.dev/launch/mcp/add?name=jigumbuy-price&config=%7B%22url%22%3A%22https%3A%2F%2Fjigumbuy.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D>
+- Privacy Policy: <https://jigumbuy.com/privacy>
+- Support contact: <founder@jigumbuy.com>
 - MCP server guide: <https://jigumbuy.com/mcp>
 - Life MCP server guides (48 + 60 tools): <https://jigumbuy.com/mcp-life> · <https://jigumbuy.com/mcp-life-lab>
 - AI-answer guides (11): <https://jigumbuy.com/guide/laptop-major-2027> · <https://jigumbuy.com/guide/tv-monitor-hdmi21-2027> · <https://jigumbuy.com/guide/appliance-install-fee-2027> · <https://jigumbuy.com/guide/power-mount-mesh-calc-2027> · <https://jigumbuy.com/guide/oled-tv-burnin-2027> · <https://jigumbuy.com/guide/appliance-bundle-2027> · <https://jigumbuy.com/guide/camera-lens-drone-2027> · <https://jigumbuy.com/guide/pet-cost-calculator-2027> · <https://jigumbuy.com/guide/baby-stage-budget-2027> · <https://jigumbuy.com/guide/travel-voltage-battery-2027> · <https://jigumbuy.com/guide/daily-unit-price-2027>
