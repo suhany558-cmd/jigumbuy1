@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jigumbuy",
-  "version": "1.4.3",
-  "description": "Korean PC parts & IT confirmed prices with dates from 지금사 (jigumbuy.com): search, 90-day price history, buy-timing verdict, 3D build and compatibility check. 159 MCP tools total across 4 endpoints (/mcp, /mcp-ucp, /mcp-life, /mcp-life-lab). Read-only, no sign-in.",
+  "version": "1.4.4",
+  "description": "Korean PC parts & IT confirmed prices with dates from 지금사 (jigumbuy.com): search, 90-day price history, buy-timing verdict, 3D build and compatibility check. 165 MCP tools total across 4 endpoints (/mcp, /mcp-ucp, /mcp-life, /mcp-life-lab). Read-only, no sign-in.",
   "author": {
     "name": "지금사 (jigumbuy.com)",
     "url": "https://jigumbuy.com"
