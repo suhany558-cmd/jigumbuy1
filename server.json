@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.jigumbuy/price",
   "title": "지금사 (jigumbuy.com) Price",
-  "description": "Korean PC & IT prices: 10 tools - 90-day history, buy-timing, 3D build; 165 MCP tools total.",
-  "version": "1.4.4",
+  "description": "Korean PC & IT prices: 10 tools - 90-day history, buy-timing, 3D build; 168 MCP tools total.",
+  "version": "1.4.5",
   "websiteUrl": "https://jigumbuy.com",
   "repository": {
     "url": "https://github.com/suhany558-cmd/jigumbuy1",
